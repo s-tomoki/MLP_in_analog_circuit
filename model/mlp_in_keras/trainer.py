@@ -52,9 +52,7 @@ class Trainer:
         model.add(Dense(self.num_classes, activation="softmax"))
 
         # Configure the model and start training
-        model.compile(
-            loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"]
-        )
+        model.compile(loss="categorical_crossentropy", optimizer="adam", metrics=["accuracy"])
         history = model.fit(
             self.X_train,
             self.Y_train,
@@ -119,9 +117,7 @@ class Trainer:
 
         # Save to CSV
         for key, value in weights_dict.items():
-            np.savetxt(
-                f"{dirname}/{key}.csv", value.reshape(value.shape[0], -1), delimiter=","
-            )
+            np.savetxt(f"{dirname}/{key}.csv", value.reshape(value.shape[0], -1), delimiter=",")
         print(f"Weights saved to {dirname}/*.csv files")
 
         return None

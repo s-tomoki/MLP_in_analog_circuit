@@ -64,17 +64,13 @@ def main():
     #   Layers: (10, 8, 2)
     (X_train_pooled, X_test_pooled) = cvt.pooling_4x4(X_train, X_test)
     visualize_dataset(X_train_pooled, Y_train, dirname="visualizations_pooled")
-    training(
-        X_train_pooled, X_test_pooled, Y_train, Y_test, dirname="model_analysis_pooled"
-    )
+    training(X_train_pooled, X_test_pooled, Y_train, Y_test, dirname="model_analysis_pooled")
 
     # Case 2:
     #   Input: Pooling 4x4 and binarization (7x7 images, binary)
     #   Category: 10 classes (0-9)
     #   Layers: (10, 8, 2)
-    (X_train_pooled_bin, X_test_pooled_bin) = cvt.binarize(
-        X_train_pooled, X_test_pooled
-    )
+    (X_train_pooled_bin, X_test_pooled_bin) = cvt.binarize(X_train_pooled, X_test_pooled)
     visualize_dataset(X_train_pooled_bin, Y_train, dirname="visualizations_pooled_bin")
     training(
         X_train_pooled_bin,
