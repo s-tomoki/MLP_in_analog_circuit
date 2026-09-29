@@ -1,0 +1,61 @@
+{
+ "run": "V1_vos0",
+ "n_patterns": 4153,
+ "n_samples": 14780,
+ "neurons": {
+  "h0": {
+   "name": "L0_P0_RND",
+   "post_max_abs_mV": 0.03930159437004477,
+   "post_mean_mV": 0.01721978091100006,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.11372710443047218,
+   "diode_opout_minus_post_V(max, active)": 0.5454936027526855
+  },
+  "h1": {
+   "name": "L0_P1_RND",
+   "post_max_abs_mV": 0.039298807678278536,
+   "post_mean_mV": 0.018633971787526585,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.08900936261169168,
+   "diode_opout_minus_post_V(max, active)": 0.5486705303192139
+  },
+  "o0": {
+   "name": "L1_P0_RND",
+   "post_max_abs_mV": 0.059341421807523886,
+   "post_mean_mV": -0.0022721915073503156,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.07164173763418713,
+   "diode_opout_minus_post_V(max, active)": 0.5533087253570557
+  },
+  "o1": {
+   "name": "L1_P1_RND",
+   "post_max_abs_mV": 0.039293980080401525,
+   "post_mean_mV": 0.004613284285806144,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.139689628436801,
+   "diode_opout_minus_post_V(max, active)": 0.5467338562011719
+  }
+ },
+ "class": {
+  "mismatch_patterns_excl_ties": 0,
+  "mismatch_samples_excl_ties": 0,
+  "case4_tie_patterns": 13,
+  "case4_tie_samples": 13,
+  "class_at_ties_V": [
+   1.6498514413833618,
+   1.6498514413833618,
+   1.6499221324920654,
+   1.649642825126648,
+   1.6498526334762573,
+   1.649836540222168,
+   1.6498416662216187,
+   1.6498918533325195,
+   1.6498967409133911,
+   1.649836540222168,
+   1.6498503684997559,
+   1.649629831314087,
+   1.6498366594314575
+  ],
+  "vclass_min_high": 3.2999961376190186,
+  "vclass_max_low": 1.6499221324920654
+ },
+ "margin_max_abs_diff_mV": 0.0986353946119678,
+ "post_worst_mV": 0.059341421807523886,
+ "pass": true
+}

@@ -1,0 +1,69 @@
+{
+  "_comment": "Phase 5 op-amp configurations. 'u' = UniversalOpAmp2 level2 (Avol LINEAR), 'v' = vendor macro model (subckt swap). vos_sign_to_param converts the unified definition (+1 = follower output shifted UP by vos_max, as UniversalOpAmp2 Vos>0) into the model's own parameter sign. Iq_in_model: true -> do not add Iq afterwards. Sources: results/phase5/spec_table_nju7043.md, results/phase2/spec_table.md, results/phase5/model_check.md.",
+  "configs": {
+    "V1": {
+      "kind": "u",
+      "Avol": 10000000.0,
+      "GBW": 100000000.0,
+      "Slew": 10000000.0,
+      "ilimit": 1.0,
+      "rail": 0.0,
+      "Rin": 1000000000.0,
+      "vos_max": 0.0,
+      "vos_sign_to_param": 1,
+      "Iq_in_model": false,
+      "ds_iq_typ": 0.0
+    },
+    "M02u": {
+      "kind": "u",
+      "Avol": 398107,
+      "GBW": 1000000.0,
+      "Slew": 600000.0,
+      "ilimit": 0.023,
+      "rail": 0.025,
+      "Rin": 10000000000000.0,
+      "vos_max": 0.0045,
+      "vos_sign_to_param": 1,
+      "Iq_in_model": false,
+      "ds_iq_typ": 0.0001,
+      "ds_iq_max": 0.00017
+    },
+    "N43u": {
+      "kind": "u",
+      "Avol": 31623,
+      "GBW": 800000.0,
+      "Slew": 700000.0,
+      "ilimit": 0.04,
+      "rail": 0.05,
+      "Rin": 1000000000000.0,
+      "vos_max": 0.01,
+      "vos_sign_to_param": 1,
+      "Iq_in_model": false,
+      "ds_iq_typ": 0.0003,
+      "ds_iq_max": 0.0005
+    },
+    "N43v": {
+      "kind": "v",
+      "lib": "phase5/models/nju7043_v2_lt.lib",
+      "subckt": "NJU7043_s",
+      "vos_param": "VOS",
+      "vos_max": 0.01,
+      "vos_sign_to_param": -1,
+      "Iq_in_model": true,
+      "ds_iq_typ": 0.0003,
+      "ds_iq_max": 0.0005
+    },
+    "M02v": {
+      "kind": "v",
+      "lib": "phase5/models/mcp6002v_wrap.lib",
+      "subckt": "MCP6002V",
+      "vos_param": "VOSX",
+      "vos_max": 0.0045,
+      "vos_sign_to_param": 1,
+      "Iq_in_model": true,
+      "_status": "DROPPED (user decision a): did not converge in LTspice in any super-diode test or in the full circuit (see results/phase5/model_check.md)",
+      "ds_iq_typ": 0.0001,
+      "ds_iq_max": 0.00017
+    }
+  }
+}

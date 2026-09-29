@@ -1,0 +1,17 @@
+{
+  "_comment": "Phase 3: all resistors x10 (Rf via .param R=10k; ideal-diode load R1 10k unchanged), paths opened (removed) when any single part (after x10) >= open_threshold. rails +5/-1 V.",
+  "scale": 10,
+  "rails": {"vpos": 5, "vneg": -1},
+  "conditions": {
+    "X0": {"open_threshold": null, "expected_open": []},
+    "X1": {"open_threshold": 1e6, "expected_open": ["R81", "R107+R132"]},
+    "X2": {"open_threshold": 5e5, "expected_open": ["R81", "R107+R132", "R75", "R84"]},
+    "X3": {"open_threshold": 3e5, "expected_open": ["R81", "R107+R132", "R75", "R84", "R74", "R76+R123", "R77+R124", "R78+R125", "R82", "R90"]}
+  },
+  "expected_table": {
+    "X0": {"changes": [0, 0, 0, 0], "label_acc": 0.9606, "ties": 13, "p1": 0.153, "p5": 0.565, "lt03": 0.0292, "comp_max": 3.892, "max_dmargin_mV": 0},
+    "X1": {"changes": [10, 2, 7, 1], "label_acc": 0.9608, "ties": 19, "p1": 0.143, "p5": 0.566, "lt03": 0.0293, "comp_max": 3.897, "max_dmargin_mV": 26},
+    "X2": {"changes": [16, 4, 7, 5], "label_acc": 0.9608, "ties": 15, "p1": 0.144, "p5": 0.555, "lt03": 0.0304, "comp_max": 3.854, "max_dmargin_mV": 77},
+    "X3": {"changes": [48, 37, 6, 5], "label_acc": 0.9627, "ties": 14, "p1": 0.106, "p5": 0.567, "lt03": 0.0315, "comp_max": 3.895, "max_dmargin_mV": 494}
+  }
+}

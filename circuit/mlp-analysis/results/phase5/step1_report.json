@@ -1,0 +1,56 @@
+{
+ "cond": "X2",
+ "opened": [
+  "R75",
+  "R81",
+  "R84",
+  "R107+R132"
+ ],
+ "rails": [
+  -0.5,
+  5.0
+ ],
+ "post_equal_vs_-1V": {
+  "h0": true,
+  "h1": true,
+  "o0": true,
+  "o1": true
+ },
+ "pred_equal_vs_-1V": true,
+ "phase3_X2_matches_-1V": true,
+ "upper_clip_any": false,
+ "lower_saturation": {
+  "h0": {
+   "samples_-0.5V": 5746,
+   "samples_-1V": 4854,
+   "core100_patterns_-0.5V": 39,
+   "core100_patterns_-1V": 30
+  },
+  "h1": {
+   "samples_-0.5V": 6353,
+   "samples_-1V": 5214,
+   "core100_patterns_-0.5V": 7,
+   "core100_patterns_-1V": 4
+  },
+  "o0": {
+   "samples_-0.5V": 8181,
+   "samples_-1V": 8037,
+   "core100_patterns_-0.5V": 9,
+   "core100_patterns_-1V": 9
+  },
+  "o1": {
+   "samples_-0.5V": 5460,
+   "samples_-1V": 2467,
+   "core100_patterns_-0.5V": 37,
+   "core100_patterns_-1V": 14
+  }
+ },
+ "core100": {
+  "ties_patterns": 12,
+  "unstable_|d|<10mV_patterns": 17,
+  "by_group_ties": {
+   "top": 12,
+   "rand": 0
+  }
+ }
+}

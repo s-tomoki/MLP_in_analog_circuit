@@ -35,6 +35,9 @@ repos:
     rev: v1.4.1
     hooks:
       - id: mypy
+        # PHASE1〜6 の解析コードは pre-commit 導入前のもの。pyproject の
+        # ruff extend-exclude と揃える(理由はそちらのコメント参照)。
+        exclude: '^circuit/mlp-analysis/(src|phase3|phase4|phase4_vid|phase5|phase6)/'
   - repo: local
     hooks:
       - id: flowmark
@@ -43,3 +46,5 @@ repos:
         entry: flowmark --auto
         language: system
         types: [markdown]
+        # *_findings.md と results/ の summary は実験記録なので整形しない。
+        exclude: '^circuit/mlp-analysis/'

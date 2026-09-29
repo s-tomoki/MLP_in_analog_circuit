@@ -1,0 +1,647 @@
+{
+ "name": "csv",
+ "circuit": "csv",
+ "source_netlist": null,
+ "rf": 1000.0,
+ "fixes": [],
+ "neurons": [
+  {
+   "name": "L0_P0",
+   "layer": 0,
+   "neg": [
+    {
+     "net": "IN_10",
+     "ohm": 10539.8,
+     "refs": [
+      "R_IN_10"
+     ],
+     "part_values": [
+      10539.8
+     ]
+    },
+    {
+     "net": "IN_11",
+     "ohm": 10198.6,
+     "refs": [
+      "R_IN_11"
+     ],
+     "part_values": [
+      10198.6
+     ]
+    },
+    {
+     "net": "IN_12",
+     "ohm": 9500.64,
+     "refs": [
+      "R_IN_12"
+     ],
+     "part_values": [
+      9500.64
+     ]
+    },
+    {
+     "net": "IN_16",
+     "ohm": 21388.8,
+     "refs": [
+      "R_IN_16"
+     ],
+     "part_values": [
+      21388.8
+     ]
+    },
+    {
+     "net": "IN_17",
+     "ohm": 6774.3,
+     "refs": [
+      "R_IN_17"
+     ],
+     "part_values": [
+      6774.3
+     ]
+    },
+    {
+     "net": "IN_20",
+     "ohm": 6452.32,
+     "refs": [
+      "R_IN_20"
+     ],
+     "part_values": [
+      6452.32
+     ]
+    },
+    {
+     "net": "IN_23",
+     "ohm": 8755.96,
+     "refs": [
+      "R_IN_23"
+     ],
+     "part_values": [
+      8755.96
+     ]
+    },
+    {
+     "net": "IN_24",
+     "ohm": 4290.57,
+     "refs": [
+      "R_IN_24"
+     ],
+     "part_values": [
+      4290.57
+     ]
+    },
+    {
+     "net": "IN_26",
+     "ohm": 6092.66,
+     "refs": [
+      "R_IN_26"
+     ],
+     "part_values": [
+      6092.66
+     ]
+    },
+    {
+     "net": "IN_27",
+     "ohm": 7663.52,
+     "refs": [
+      "R_IN_27"
+     ],
+     "part_values": [
+      7663.52
+     ]
+    },
+    {
+     "net": "IN_30",
+     "ohm": 6442.65,
+     "refs": [
+      "R_IN_30"
+     ],
+     "part_values": [
+      6442.65
+     ]
+    },
+    {
+     "net": "IN_31",
+     "ohm": 10192.5,
+     "refs": [
+      "R_IN_31"
+     ],
+     "part_values": [
+      10192.5
+     ]
+    },
+    {
+     "net": "IN_33",
+     "ohm": 6321.5,
+     "refs": [
+      "R_IN_33"
+     ],
+     "part_values": [
+      6321.5
+     ]
+    },
+    {
+     "net": "IN_34",
+     "ohm": 11186.9,
+     "refs": [
+      "R_IN_34"
+     ],
+     "part_values": [
+      11186.9
+     ]
+    },
+    {
+     "net": "IN_37",
+     "ohm": 31804.7,
+     "refs": [
+      "R_IN_37"
+     ],
+     "part_values": [
+      31804.7
+     ]
+    },
+    {
+     "net": "IN_40",
+     "ohm": 69307.2,
+     "refs": [
+      "R_IN_40"
+     ],
+     "part_values": [
+      69307.2
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "Rgnd"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "IN_13",
+     "ohm": 77441.9,
+     "refs": [
+      "R_IN_13"
+     ],
+     "part_values": [
+      77441.9
+     ]
+    },
+    {
+     "net": "IN_18",
+     "ohm": 53989.5,
+     "refs": [
+      "R_IN_18"
+     ],
+     "part_values": [
+      53989.5
+     ]
+    },
+    {
+     "net": "IN_19",
+     "ohm": 60908.7,
+     "refs": [
+      "R_IN_19"
+     ],
+     "part_values": [
+      60908.7
+     ]
+    },
+    {
+     "net": "IN_25",
+     "ohm": 4737.22,
+     "refs": [
+      "R_IN_25"
+     ],
+     "part_values": [
+      4737.22
+     ]
+    },
+    {
+     "net": "IN_32",
+     "ohm": 7596.67,
+     "refs": [
+      "R_IN_32"
+     ],
+     "part_values": [
+      7596.67
+     ]
+    },
+    {
+     "net": "IN_38",
+     "ohm": 571312.0,
+     "refs": [
+      "R_IN_38"
+     ],
+     "part_values": [
+      571312.0
+     ]
+    },
+    {
+     "net": "IN_39",
+     "ohm": 45969.9,
+     "refs": [
+      "R_IN_39"
+     ],
+     "part_values": [
+      45969.9
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 8266.04,
+     "refs": [
+      "R_VCC"
+     ],
+     "part_values": [
+      8266.04
+     ]
+    }
+   ],
+   "rf": 1000.0
+  },
+  {
+   "name": "L0_P1",
+   "layer": 0,
+   "neg": [
+    {
+     "net": "IN_13",
+     "ohm": 65476.9,
+     "refs": [
+      "R_IN_13"
+     ],
+     "part_values": [
+      65476.9
+     ]
+    },
+    {
+     "net": "IN_25",
+     "ohm": 2932.26,
+     "refs": [
+      "R_IN_25"
+     ],
+     "part_values": [
+      2932.26
+     ]
+    },
+    {
+     "net": "IN_32",
+     "ohm": 4928.2,
+     "refs": [
+      "R_IN_32"
+     ],
+     "part_values": [
+      4928.2
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "Rgnd"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "IN_10",
+     "ohm": 15012.9,
+     "refs": [
+      "R_IN_10"
+     ],
+     "part_values": [
+      15012.9
+     ]
+    },
+    {
+     "net": "IN_11",
+     "ohm": 7091.96,
+     "refs": [
+      "R_IN_11"
+     ],
+     "part_values": [
+      7091.96
+     ]
+    },
+    {
+     "net": "IN_12",
+     "ohm": 6731.17,
+     "refs": [
+      "R_IN_12"
+     ],
+     "part_values": [
+      6731.17
+     ]
+    },
+    {
+     "net": "IN_16",
+     "ohm": 32269.0,
+     "refs": [
+      "R_IN_16"
+     ],
+     "part_values": [
+      32269.0
+     ]
+    },
+    {
+     "net": "IN_17",
+     "ohm": 5712.72,
+     "refs": [
+      "R_IN_17"
+     ],
+     "part_values": [
+      5712.72
+     ]
+    },
+    {
+     "net": "IN_18",
+     "ohm": 13975.9,
+     "refs": [
+      "R_IN_18"
+     ],
+     "part_values": [
+      13975.9
+     ]
+    },
+    {
+     "net": "IN_19",
+     "ohm": 20628.5,
+     "refs": [
+      "R_IN_19"
+     ],
+     "part_values": [
+      20628.5
+     ]
+    },
+    {
+     "net": "IN_20",
+     "ohm": 6496.23,
+     "refs": [
+      "R_IN_20"
+     ],
+     "part_values": [
+      6496.23
+     ]
+    },
+    {
+     "net": "IN_23",
+     "ohm": 9598.84,
+     "refs": [
+      "R_IN_23"
+     ],
+     "part_values": [
+      9598.84
+     ]
+    },
+    {
+     "net": "IN_24",
+     "ohm": 4584.1,
+     "refs": [
+      "R_IN_24"
+     ],
+     "part_values": [
+      4584.1
+     ]
+    },
+    {
+     "net": "IN_26",
+     "ohm": 9485.25,
+     "refs": [
+      "R_IN_26"
+     ],
+     "part_values": [
+      9485.25
+     ]
+    },
+    {
+     "net": "IN_27",
+     "ohm": 6800.63,
+     "refs": [
+      "R_IN_27"
+     ],
+     "part_values": [
+      6800.63
+     ]
+    },
+    {
+     "net": "IN_30",
+     "ohm": 6815.31,
+     "refs": [
+      "R_IN_30"
+     ],
+     "part_values": [
+      6815.31
+     ]
+    },
+    {
+     "net": "IN_31",
+     "ohm": 8675.97,
+     "refs": [
+      "R_IN_31"
+     ],
+     "part_values": [
+      8675.97
+     ]
+    },
+    {
+     "net": "IN_33",
+     "ohm": 6752.25,
+     "refs": [
+      "R_IN_33"
+     ],
+     "part_values": [
+      6752.25
+     ]
+    },
+    {
+     "net": "IN_34",
+     "ohm": 9879.23,
+     "refs": [
+      "R_IN_34"
+     ],
+     "part_values": [
+      9879.23
+     ]
+    },
+    {
+     "net": "IN_37",
+     "ohm": 30340.0,
+     "refs": [
+      "R_IN_37"
+     ],
+     "part_values": [
+      30340.0
+     ]
+    },
+    {
+     "net": "IN_38",
+     "ohm": 8801.79,
+     "refs": [
+      "R_IN_38"
+     ],
+     "part_values": [
+      8801.79
+     ]
+    },
+    {
+     "net": "IN_39",
+     "ohm": 10053.3,
+     "refs": [
+      "R_IN_39"
+     ],
+     "part_values": [
+      10053.3
+     ]
+    },
+    {
+     "net": "IN_40",
+     "ohm": 17316.0,
+     "refs": [
+      "R_IN_40"
+     ],
+     "part_values": [
+      17316.0
+     ]
+    },
+    {
+     "net": "IN_41",
+     "ohm": 263128.0,
+     "refs": [
+      "R_IN_41"
+     ],
+     "part_values": [
+      263128.0
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 7102.78,
+     "refs": [
+      "R_VCC"
+     ],
+     "part_values": [
+      7102.78
+     ]
+    }
+   ],
+   "rf": 1000.0
+  },
+  {
+   "name": "L1_P0",
+   "layer": 1,
+   "neg": [
+    {
+     "net": "L0_P0",
+     "ohm": 617.306,
+     "refs": [
+      "R_L0_P0"
+     ],
+     "part_values": [
+      617.306
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 4606.99,
+     "refs": [
+      "R_VCC"
+     ],
+     "part_values": [
+      4606.99
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "Rgnd"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "L0_P1",
+     "ohm": 1016.96,
+     "refs": [
+      "R_L0_P1"
+     ],
+     "part_values": [
+      1016.96
+     ]
+    }
+   ],
+   "rf": 1000.0
+  },
+  {
+   "name": "L1_P1",
+   "layer": 1,
+   "neg": [
+    {
+     "net": "L0_P1",
+     "ohm": 1667.43,
+     "refs": [
+      "R_L0_P1"
+     ],
+     "part_values": [
+      1667.43
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "Rgnd"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "L0_P0",
+     "ohm": 636.001,
+     "refs": [
+      "R_L0_P0"
+     ],
+     "part_values": [
+      636.001
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 7369.92,
+     "refs": [
+      "R_VCC"
+     ],
+     "part_values": [
+      7369.92
+     ]
+    }
+   ],
+   "rf": 1000.0
+  }
+ ],
+ "comparator": {
+  "ref": "U",
+  "in_plus": "L1_P1",
+  "in_minus": "L1_P0",
+  "supply": [
+   "VCC",
+   "0"
+  ],
+  "out": "CLASS"
+ },
+ "sources": {},
+ "desc": "Synthetic: resistor_values_*.csv at full precision, as-built topology (GND 1k on POS)."
+}

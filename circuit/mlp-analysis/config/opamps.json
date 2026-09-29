@@ -1,0 +1,40 @@
+{
+  "_comment": "UniversalOpAmp2 (subckt level2) parameters per configuration. Avol is LINEAR (V/V). vos_max is applied as +vos_max / -vos_max (same sign for every op amp). rail = output dropout from each supply rail [V]; ilimit = output current limit [A]. Fields prefixed ds_ are datasheet values used only by post-processing (not modelled by level2). Sources in results/phase2/spec_table.md.",
+  "level2_params": ["Avol", "GBW", "Slew", "ilimit", "rail", "Vos", "Rin", "en", "enk", "in", "ink", "incm", "incmk"],
+  "vos_sign": "Vos > 0 -> follower output = Vin + Vos (measured, work/p2_checks/vos_sign.cir)",
+  "diode_model": ".model 1N4007 D(Is=90p Rs=40m Cjo=30p N=1.4 TT=5u Iave=1 Vpk=1000 mfg=Diodes_Inc. type=silicon)",
+  "configs": {
+    "V1": {
+      "desc": "Near-ideal (netlist verification)",
+      "Avol": 1e7, "GBW": 100e6, "Slew": 10e6, "ilimit": 1.0, "rail": 0.0, "Rin": 1e9,
+      "vos_max": 0.0, "vos_runs": [0],
+      "ds_vicm_lo_from_vss": null, "ds_vicm_hi_from_vdd": null,
+      "ds_vin_absmax_lo_from_vss": null, "ds_vin_absmax_hi_from_vdd": null,
+      "ds_iq_typ": 0.0, "ds_iq_max": 0.0
+    },
+    "NJU7032": {
+      "desc": "NJU7032D (Nisshinbo, C-MOS, NRND)",
+      "Avol": 56234, "GBW": 1.5e6, "Slew": 3.5e6, "ilimit": 1.0e-3, "rail": 0.2, "Rin": 1e12,
+      "vos_max": 10e-3, "vos_runs": [1, -1],
+      "ds_vicm_lo_from_vss": 0.0, "ds_vicm_hi_from_vdd": -1.0,
+      "ds_vin_absmax_lo_from_vss": -0.3, "ds_vin_absmax_hi_from_vdd": 0.0,
+      "ds_iq_typ": 1.0e-3, "ds_iq_max": 2.0e-3
+    },
+    "NJU7062": {
+      "desc": "NJU7062D (Nisshinbo, C-MOS low power, NRND)",
+      "Avol": 56234, "GBW": 0.4e6, "Slew": 0.4e6, "ilimit": 0.1e-3, "rail": 0.2, "Rin": 1e12,
+      "vos_max": 2e-3, "vos_runs": [1, -1],
+      "ds_vicm_lo_from_vss": 0.0, "ds_vicm_hi_from_vdd": -1.0,
+      "ds_vin_absmax_lo_from_vss": -0.3, "ds_vin_absmax_hi_from_vdd": 0.0,
+      "ds_iq_typ": 150e-6, "ds_iq_max": 300e-6
+    },
+    "MCP6002": {
+      "desc": "MCP6002 (Microchip, RRIO C-MOS)",
+      "Avol": 398107, "GBW": 1.0e6, "Slew": 0.6e6, "ilimit": 23e-3, "rail": 0.025, "Rin": 1e13,
+      "vos_max": 4.5e-3, "vos_runs": [1, -1],
+      "ds_vicm_lo_from_vss": -0.3, "ds_vicm_hi_from_vdd": 0.3,
+      "ds_vin_absmax_lo_from_vss": -1.0, "ds_vin_absmax_hi_from_vdd": 1.0,
+      "ds_iq_typ": 100e-6, "ds_iq_max": 170e-6
+    }
+  }
+}

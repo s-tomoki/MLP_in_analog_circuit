@@ -5,6 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "jinja2>=3.1.6",
     "matplotlib>=3.10.8",
     "numpy>=2.3.4",
     "pre-commit>=4.5.1",
@@ -26,6 +27,21 @@ ignore = []
 # 1行の最大文字数
 line-length = 100
 
+# PHASE1〜6 の解析コードは pre-commit の導入前に書かれ、その状態のまま
+# results/phase1〜6 を生成した。整形・自動修正をかけるとベースラインとの
+# 同一性が失われる。特に ruff の isort は p*_analyze.py の import 順を
+# 並び替えるが、sys.path を設定する p*_common.py を先に import する必要が
+# あるため、並び替えると実行時に壊れる。
+# circuit/mlp-analysis/scripts/ は移行作業で新規に書くので対象に残す。
+extend-exclude = [
+    "circuit/mlp-analysis/src",
+    "circuit/mlp-analysis/phase3",
+    "circuit/mlp-analysis/phase4",
+    "circuit/mlp-analysis/phase4_vid",
+    "circuit/mlp-analysis/phase5",
+    "circuit/mlp-analysis/phase6",
+]
+
 extend-ignore = [
     "D100", # missing-docstring
     "D105", # undocumented-magic-method
@@ -37,6 +53,10 @@ extend-ignore = [
 [tool.ruff.lint.pydocstyle]
 # docstringはgoogle style
 convention = "google"
+
+[tool.isort]
+# ruff の extend-exclude と同じ理由(import 順が load-bearing)。
+extend_skip_glob = ["circuit/mlp-analysis/src/*", "circuit/mlp-analysis/phase*/*"]
 
 [tool.mypy]
 # モジュール名をリポジトリルートからのパスで決める。

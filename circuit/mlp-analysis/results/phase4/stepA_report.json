@@ -1,0 +1,302 @@
+{
+ "diff": {
+  "X0": {
+   "full_equals_phase3": true,
+   "removed_by_noD1": [
+    "D1_X13 0 X13_N001 1N4007",
+    "D1_X14 0 X14_N001 1N4007",
+    "D1_X19 0 X19_N001 1N4007",
+    "D1_X21 0 X21_N001 1N4007"
+   ],
+   "added_by_noD1": [],
+   "ok": true
+  },
+  "X1": {
+   "full_equals_phase3": true,
+   "removed_by_noD1": [
+    "D1_X13 0 X13_N001 1N4007",
+    "D1_X14 0 X14_N001 1N4007",
+    "D1_X19 0 X19_N001 1N4007",
+    "D1_X21 0 X21_N001 1N4007"
+   ],
+   "added_by_noD1": [],
+   "ok": true
+  },
+  "X2": {
+   "full_equals_phase3": true,
+   "removed_by_noD1": [
+    "D1_X13 0 X13_N001 1N4007",
+    "D1_X14 0 X14_N001 1N4007",
+    "D1_X19 0 X19_N001 1N4007",
+    "D1_X21 0 X21_N001 1N4007"
+   ],
+   "added_by_noD1": [],
+   "ok": true
+  },
+  "X3": {
+   "full_equals_phase3": true,
+   "removed_by_noD1": [
+    "D1_X13 0 X13_N001 1N4007",
+    "D1_X14 0 X14_N001 1N4007",
+    "D1_X19 0 X19_N001 1N4007",
+    "D1_X21 0 X21_N001 1N4007"
+   ],
+   "added_by_noD1": [],
+   "ok": true
+  }
+ },
+ "v1": {
+  "X0": {
+   "neurons": {
+    "h0": {
+     "post_max_abs_mV": 0.03929238300770521,
+     "relu0_post_max_mV": 0.03929238300770521,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 63,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999935030937195
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    },
+    "h1": {
+     "post_max_abs_mV": 0.03929172453354113,
+     "relu0_post_max_mV": 0.03929172453354113,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 9,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999935626983643
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "o0": {
+     "post_max_abs_mV": 0.06230430756076766,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 47,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999925494194031
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    },
+    "o1": {
+     "post_max_abs_mV": 0.039291066059377044,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 64,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999932050704956
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    }
+   },
+   "mismatch_excl_ties": 0,
+   "python_ties": 13,
+   "class_at_ties_V": [
+    1.65
+   ],
+   "post_worst_mV": 0.06230430756076766,
+   "relu0_worst_mV": 0.03929238300770521,
+   "saturated_diode_opamp_samples(pattern-neuron)": 183,
+   "i_vminus_max_mA": 2.975885523483157,
+   "pass": true,
+   "wall": "total_wall_seconds,23"
+  },
+  "X1": {
+   "neurons": {
+    "h0": {
+     "post_max_abs_mV": 0.03929238300770521,
+     "relu0_post_max_mV": 0.03929238300770521,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 63,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999934434890747
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    },
+    "h1": {
+     "post_max_abs_mV": 0.039291728171519935,
+     "relu0_post_max_mV": 0.039291728171519935,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 9,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999935626983643
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "o0": {
+     "post_max_abs_mV": 0.06229207955676941,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 46,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999870657920837
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    },
+    "o1": {
+     "post_max_abs_mV": 0.039291066059377044,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 69,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.999992847442627
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    }
+   },
+   "mismatch_excl_ties": 0,
+   "python_ties": 16,
+   "class_at_ties_V": [
+    1.65
+   ],
+   "post_worst_mV": 0.06229207955676941,
+   "relu0_worst_mV": 0.03929238300770521,
+   "saturated_diode_opamp_samples(pattern-neuron)": 187,
+   "i_vminus_max_mA": 2.9766580555588007,
+   "pass": true,
+   "wall": "total_wall_seconds,26"
+  },
+  "X2": {
+   "neurons": {
+    "h0": {
+     "post_max_abs_mV": 0.03929237209376879,
+     "relu0_post_max_mV": 0.03929237209376879,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 63,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999933242797852
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "h1": {
+     "post_max_abs_mV": 0.03929172453354113,
+     "relu0_post_max_mV": 0.03929172453354113,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 9,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999935626983643
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "o0": {
+     "post_max_abs_mV": 0.06236991297131622,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 46,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999935030937195
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    },
+    "o1": {
+     "post_max_abs_mV": 0.039291066059377044,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 65,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999921321868896
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    }
+   },
+   "mismatch_excl_ties": 0,
+   "python_ties": 12,
+   "class_at_ties_V": [
+    1.65
+   ],
+   "post_worst_mV": 0.06236991297131622,
+   "relu0_worst_mV": 0.03929237209376879,
+   "saturated_diode_opamp_samples(pattern-neuron)": 183,
+   "i_vminus_max_mA": 2.975781913846731,
+   "pass": true,
+   "wall": "total_wall_seconds,27"
+  },
+  "X3": {
+   "neurons": {
+    "h0": {
+     "post_max_abs_mV": 0.03929238300770521,
+     "relu0_post_max_mV": 0.03929238300770521,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 75,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999931454658508
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "h1": {
+     "post_max_abs_mV": 0.03929169542971067,
+     "relu0_post_max_mV": 0.03929169542971067,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 9,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999935626983643
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "o0": {
+     "post_max_abs_mV": 0.062276769366098605,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 38,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.9999918937683105
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09099943021340096
+    },
+    "o1": {
+     "post_max_abs_mV": 0.039291066059377044,
+     "relu0_post_max_mV": 0.039291066059377044,
+     "relu0_diode_out_max_mV": 0.03908921644324437,
+     "negative_input_patterns": 73,
+     "opamp_out_when_negative_V": [
+      -0.9999935626983643,
+      -0.999993085861206
+     ],
+     "d2_reverse_V_max": 1.0000326519148075,
+     "d2_reverse_current_nA_max": 0.09100220577096252
+    }
+   },
+   "mismatch_excl_ties": 0,
+   "python_ties": 11,
+   "class_at_ties_V": [
+    1.65
+   ],
+   "post_worst_mV": 0.062276769366098605,
+   "relu0_worst_mV": 0.03929238300770521,
+   "saturated_diode_opamp_samples(pattern-neuron)": 195,
+   "i_vminus_max_mA": 2.742480020970106,
+   "pass": true,
+   "wall": "total_wall_seconds,30"
+  }
+ }
+}

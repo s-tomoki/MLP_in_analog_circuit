@@ -1,0 +1,1108 @@
+{
+ "name": "rnd",
+ "circuit": "rnd",
+ "source_netlist": "mnist_pooled_bin_01_autotest.net",
+ "rf": 1000.0,
+ "fixes": [
+  {
+   "ref": "R116",
+   "value": 0,
+   "reason": "R116 (7.4k) was copied from the exact-value circuit by mistake; short it so that N032 -> R133 (6.8k) -> VCC.",
+   "original": "7.4k",
+   "shorted": [
+    "N032",
+    "P011"
+   ],
+   "merged_into": "N032"
+  },
+  {
+   "ref": "R75",
+   "value": 68000,
+   "reason": "IN_40 -> X17 NEG: drawn 6.9k is a x1/10 transcription error of 69.3k (CSV); E-series 68k.",
+   "original": "6.9k",
+   "nodes": [
+    "N004",
+    "IN_40"
+   ]
+  },
+  {
+   "ref": "R81",
+   "value": 560000,
+   "reason": "IN_38 -> X17 POS: drawn 47k derives from the x1/10 transcription error (57.1k vs CSV 571k); E-series 560k.",
+   "original": "47k",
+   "nodes": [
+    "N015",
+    "IN_38"
+   ]
+  },
+  {
+   "ref": "R100",
+   "value": 8000,
+   "split": [
+    4700,
+    3300
+   ],
+   "reason": "8.7k (IN_31 -> X18 POS) was left unrounded; replaced by series 4.7k + 3.3k = 8.0k.",
+   "original": "8.7k",
+   "nodes": [
+    "N008",
+    "IN_31"
+   ]
+  }
+ ],
+ "neurons": [
+  {
+   "name": "L0_P0_RND",
+   "layer": 0,
+   "addsum": "X17",
+   "diode": "X13",
+   "follower": "X15",
+   "neg_node": "N004",
+   "pos_node": "N015",
+   "neg": [
+    {
+     "net": "IN_10",
+     "ohm": 10000.0,
+     "refs": [
+      "R60"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_11",
+     "ohm": 10000.0,
+     "refs": [
+      "R61"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_12",
+     "ohm": 10000.0,
+     "refs": [
+      "R62"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_16",
+     "ohm": 20000.0,
+     "refs": [
+      "R63"
+     ],
+     "part_values": [
+      20000.0
+     ]
+    },
+    {
+     "net": "IN_17",
+     "ohm": 6800.0,
+     "refs": [
+      "R64"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_20",
+     "ohm": 6800.0,
+     "refs": [
+      "R65"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_23",
+     "ohm": 9000.0,
+     "refs": [
+      "R66",
+      "R119"
+     ],
+     "part_values": [
+      2200.0,
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_24",
+     "ohm": 4400.0,
+     "refs": [
+      "R67",
+      "R120"
+     ],
+     "part_values": [
+      2200.0,
+      2200.0
+     ]
+    },
+    {
+     "net": "IN_26",
+     "ohm": 6600.0,
+     "refs": [
+      "R68",
+      "R121"
+     ],
+     "part_values": [
+      3300.0,
+      3300.0
+     ]
+    },
+    {
+     "net": "IN_27",
+     "ohm": 6800.0,
+     "refs": [
+      "R69"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_30",
+     "ohm": 6800.0,
+     "refs": [
+      "R70"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_31",
+     "ohm": 10000.0,
+     "refs": [
+      "R71"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_33",
+     "ohm": 6800.0,
+     "refs": [
+      "R72"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_34",
+     "ohm": 11000.0,
+     "refs": [
+      "R73",
+      "R122"
+     ],
+     "part_values": [
+      1000.0,
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_37",
+     "ohm": 33000.0,
+     "refs": [
+      "R74"
+     ],
+     "part_values": [
+      33000.0
+     ]
+    },
+    {
+     "net": "IN_40",
+     "ohm": 68000.0,
+     "refs": [
+      "R75"
+     ],
+     "part_values": [
+      68000.0
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "R109"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 10000.0,
+     "refs": [
+      "R83"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_13",
+     "ohm": 80000.0,
+     "refs": [
+      "R76",
+      "R123"
+     ],
+     "part_values": [
+      33000.0,
+      47000.0
+     ]
+    },
+    {
+     "net": "IN_18",
+     "ohm": 55000.0,
+     "refs": [
+      "R77",
+      "R124"
+     ],
+     "part_values": [
+      22000.0,
+      33000.0
+     ]
+    },
+    {
+     "net": "IN_19",
+     "ohm": 62000.0,
+     "refs": [
+      "R78",
+      "R125"
+     ],
+     "part_values": [
+      15000.0,
+      47000.0
+     ]
+    },
+    {
+     "net": "IN_25",
+     "ohm": 4700.0,
+     "refs": [
+      "R79"
+     ],
+     "part_values": [
+      4700.0
+     ]
+    },
+    {
+     "net": "IN_32",
+     "ohm": 6800.0,
+     "refs": [
+      "R80"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_38",
+     "ohm": 560000.0,
+     "refs": [
+      "R81"
+     ],
+     "part_values": [
+      560000.0
+     ]
+    },
+    {
+     "net": "IN_39",
+     "ohm": 47000.0,
+     "refs": [
+      "R82"
+     ],
+     "part_values": [
+      47000.0
+     ]
+    }
+   ],
+   "rf": 1000.0
+  },
+  {
+   "name": "L0_P1_RND",
+   "layer": 0,
+   "addsum": "X18",
+   "diode": "X14",
+   "follower": "X16",
+   "neg_node": "N002",
+   "pos_node": "N008",
+   "neg": [
+    {
+     "net": "IN_13",
+     "ohm": 68000.0,
+     "refs": [
+      "R84"
+     ],
+     "part_values": [
+      68000.0
+     ]
+    },
+    {
+     "net": "IN_25",
+     "ohm": 3000.0,
+     "refs": [
+      "R85",
+      "R126"
+     ],
+     "part_values": [
+      1500.0,
+      1500.0
+     ]
+    },
+    {
+     "net": "IN_32",
+     "ohm": 4700.0,
+     "refs": [
+      "R86"
+     ],
+     "part_values": [
+      4700.0
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "R110"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 6800.0,
+     "refs": [
+      "R108"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_10",
+     "ohm": 15000.0,
+     "refs": [
+      "R87"
+     ],
+     "part_values": [
+      15000.0
+     ]
+    },
+    {
+     "net": "IN_11",
+     "ohm": 6800.0,
+     "refs": [
+      "R88"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_12",
+     "ohm": 6800.0,
+     "refs": [
+      "R89"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_16",
+     "ohm": 33000.0,
+     "refs": [
+      "R90"
+     ],
+     "part_values": [
+      33000.0
+     ]
+    },
+    {
+     "net": "IN_17",
+     "ohm": 5500.0,
+     "refs": [
+      "R91",
+      "R127"
+     ],
+     "part_values": [
+      2200.0,
+      3300.0
+     ]
+    },
+    {
+     "net": "IN_18",
+     "ohm": 15000.0,
+     "refs": [
+      "R92"
+     ],
+     "part_values": [
+      15000.0
+     ]
+    },
+    {
+     "net": "IN_19",
+     "ohm": 20000.0,
+     "refs": [
+      "R93",
+      "R128"
+     ],
+     "part_values": [
+      10000.0,
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_20",
+     "ohm": 6800.0,
+     "refs": [
+      "R94"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_23",
+     "ohm": 10000.0,
+     "refs": [
+      "R95"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_24",
+     "ohm": 4700.0,
+     "refs": [
+      "R96"
+     ],
+     "part_values": [
+      4700.0
+     ]
+    },
+    {
+     "net": "IN_26",
+     "ohm": 10000.0,
+     "refs": [
+      "R97"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_27",
+     "ohm": 6800.0,
+     "refs": [
+      "R98"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_30",
+     "ohm": 6800.0,
+     "refs": [
+      "R99"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_31",
+     "ohm": 8000.0,
+     "refs": [
+      "R100a",
+      "R100b"
+     ],
+     "part_values": [
+      4700.0,
+      3300.0
+     ]
+    },
+    {
+     "net": "IN_33",
+     "ohm": 6800.0,
+     "refs": [
+      "R101"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "IN_34",
+     "ohm": 10000.0,
+     "refs": [
+      "R102"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_37",
+     "ohm": 30000.0,
+     "refs": [
+      "R103",
+      "R129"
+     ],
+     "part_values": [
+      15000.0,
+      15000.0
+     ]
+    },
+    {
+     "net": "IN_38",
+     "ohm": 8000.0,
+     "refs": [
+      "R104",
+      "R130"
+     ],
+     "part_values": [
+      3300.0,
+      4700.0
+     ]
+    },
+    {
+     "net": "IN_39",
+     "ohm": 10000.0,
+     "refs": [
+      "R105"
+     ],
+     "part_values": [
+      10000.0
+     ]
+    },
+    {
+     "net": "IN_40",
+     "ohm": 17200.0,
+     "refs": [
+      "R106",
+      "R131"
+     ],
+     "part_values": [
+      2200.0,
+      15000.0
+     ]
+    },
+    {
+     "net": "IN_41",
+     "ohm": 267000.0,
+     "refs": [
+      "R107",
+      "R132"
+     ],
+     "part_values": [
+      47000.0,
+      220000.0
+     ]
+    }
+   ],
+   "rf": 1000.0
+  },
+  {
+   "name": "L1_P0_RND",
+   "layer": 1,
+   "addsum": "X23",
+   "diode": "X19",
+   "follower": "X20",
+   "neg_node": "N021",
+   "pos_node": "N025",
+   "neg": [
+    {
+     "net": "VCC",
+     "ohm": 4700.0,
+     "refs": [
+      "R112"
+     ],
+     "part_values": [
+      4700.0
+     ]
+    },
+    {
+     "net": "L0_P0_RND",
+     "ohm": 680.0,
+     "refs": [
+      "R111"
+     ],
+     "part_values": [
+      680.0
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "R117"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "L0_P1_RND",
+     "ohm": 1000.0,
+     "refs": [
+      "R113"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    }
+   ],
+   "rf": 1000.0
+  },
+  {
+   "name": "L1_P1_RND",
+   "layer": 1,
+   "addsum": "X24",
+   "diode": "X21",
+   "follower": "X22",
+   "neg_node": "N029",
+   "pos_node": "N032",
+   "neg": [
+    {
+     "net": "L0_P1_RND",
+     "ohm": 1500.0,
+     "refs": [
+      "R114"
+     ],
+     "part_values": [
+      1500.0
+     ]
+    }
+   ],
+   "pos": [
+    {
+     "net": "0",
+     "ohm": 1000.0,
+     "refs": [
+      "R118"
+     ],
+     "part_values": [
+      1000.0
+     ]
+    },
+    {
+     "net": "VCC",
+     "ohm": 6800.0,
+     "refs": [
+      "R133"
+     ],
+     "part_values": [
+      6800.0
+     ]
+    },
+    {
+     "net": "L0_P0_RND",
+     "ohm": 680.0,
+     "refs": [
+      "R115"
+     ],
+     "part_values": [
+      680.0
+     ]
+    }
+   ],
+   "rf": 1000.0
+  }
+ ],
+ "comparator": {
+  "ref": "U2",
+  "in_plus": "L1_P1_RND",
+  "in_minus": "L1_P0_RND",
+  "supply": [
+   "VCC",
+   "0"
+  ],
+  "out": "CLASS_RND"
+ },
+ "sources": {
+  "V1": {
+   "nodes": [
+    "IN_1",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_1.txt"
+  },
+  "V2": {
+   "nodes": [
+    "IN_2",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_2.txt"
+  },
+  "V3": {
+   "nodes": [
+    "IN_3",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_3.txt"
+  },
+  "V4": {
+   "nodes": [
+    "IN_4",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_4.txt"
+  },
+  "V5": {
+   "nodes": [
+    "IN_5",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_5.txt"
+  },
+  "V6": {
+   "nodes": [
+    "IN_6",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_6.txt"
+  },
+  "V7": {
+   "nodes": [
+    "IN_7",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_7.txt"
+  },
+  "V8": {
+   "nodes": [
+    "IN_8",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_8.txt"
+  },
+  "V9": {
+   "nodes": [
+    "IN_9",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_9.txt"
+  },
+  "V10": {
+   "nodes": [
+    "IN_10",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_10.txt"
+  },
+  "V11": {
+   "nodes": [
+    "IN_11",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_11.txt"
+  },
+  "V12": {
+   "nodes": [
+    "IN_12",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_12.txt"
+  },
+  "V13": {
+   "nodes": [
+    "IN_13",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_1.txt"
+  },
+  "V14": {
+   "nodes": [
+    "IN_14",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_14.txt"
+  },
+  "V15": {
+   "nodes": [
+    "IN_15",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_15.txt"
+  },
+  "V16": {
+   "nodes": [
+    "IN_16",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_16.txt"
+  },
+  "V17": {
+   "nodes": [
+    "IN_17",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_17.txt"
+  },
+  "V18": {
+   "nodes": [
+    "IN_18",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_18.txt"
+  },
+  "V19": {
+   "nodes": [
+    "IN_19",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_19.txt"
+  },
+  "V20": {
+   "nodes": [
+    "IN_20",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_20.txt"
+  },
+  "V21": {
+   "nodes": [
+    "IN_21",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_21.txt"
+  },
+  "V22": {
+   "nodes": [
+    "IN_22",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_22.txt"
+  },
+  "V23": {
+   "nodes": [
+    "IN_23",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_23.txt"
+  },
+  "V24": {
+   "nodes": [
+    "IN_24",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_24.txt"
+  },
+  "V25": {
+   "nodes": [
+    "IN_25",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_25.txt"
+  },
+  "V26": {
+   "nodes": [
+    "IN_26",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_26.txt"
+  },
+  "V27": {
+   "nodes": [
+    "IN_27",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_27.txt"
+  },
+  "V28": {
+   "nodes": [
+    "IN_28",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_28.txt"
+  },
+  "V29": {
+   "nodes": [
+    "IN_29",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_29.txt"
+  },
+  "V30": {
+   "nodes": [
+    "IN_30",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_30.txt"
+  },
+  "V31": {
+   "nodes": [
+    "IN_31",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_31.txt"
+  },
+  "V32": {
+   "nodes": [
+    "IN_32",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_32.txt"
+  },
+  "V33": {
+   "nodes": [
+    "IN_33",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_33.txt"
+  },
+  "V34": {
+   "nodes": [
+    "IN_34",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_34.txt"
+  },
+  "V35": {
+   "nodes": [
+    "IN_35",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_35.txt"
+  },
+  "V36": {
+   "nodes": [
+    "IN_36",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_36.txt"
+  },
+  "V37": {
+   "nodes": [
+    "IN_37",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_37.txt"
+  },
+  "V38": {
+   "nodes": [
+    "IN_38",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_38.txt"
+  },
+  "V39": {
+   "nodes": [
+    "IN_39",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_39.txt"
+  },
+  "V40": {
+   "nodes": [
+    "IN_40",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_40.txt"
+  },
+  "V41": {
+   "nodes": [
+    "IN_41",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_41.txt"
+  },
+  "V42": {
+   "nodes": [
+    "IN_42",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_42.txt"
+  },
+  "V43": {
+   "nodes": [
+    "IN_43",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_43.txt"
+  },
+  "V44": {
+   "nodes": [
+    "IN_44",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_44.txt"
+  },
+  "V45": {
+   "nodes": [
+    "IN_45",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_45.txt"
+  },
+  "V46": {
+   "nodes": [
+    "IN_46",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_46.txt"
+  },
+  "V47": {
+   "nodes": [
+    "IN_47",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_47.txt"
+  },
+  "V48": {
+   "nodes": [
+    "IN_48",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_48.txt"
+  },
+  "V49": {
+   "nodes": [
+    "IN_49",
+    "0"
+   ],
+   "value": "PWL file=pwl_outputs\\pwl_pixel_49.txt"
+  },
+  "Vcc": {
+   "nodes": [
+    "VCC",
+    "0"
+   ],
+   "value": "3.3"
+  },
+  "V+": {
+   "nodes": [
+    "V+",
+    "0"
+   ],
+   "value": "+5"
+  },
+  "V-": {
+   "nodes": [
+    "V-",
+    "0"
+   ],
+   "value": "-5V"
+  }
+ },
+ "desc": "E-series version with all fixes. Used for cases 3/4."
+}

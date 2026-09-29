@@ -1,0 +1,189 @@
+{
+  "_comment": "Case definitions. rails null = infinite rail. impedance_scale multiplies every resistor incl. Rf. input_map remaps IN_k to another pixel (1-based). case.circuit refers to an entry of 'circuits'. circuits: select = half of the LTspice schematic (exact|rnd) + fixes (value 0 = short, split = series parts), or source = csv (resistor_values_*.csv at full precision, as-built topology) | ideal (topology that realises the pruned weights exactly).",
+  "defaults": {
+    "vcc": 3.3,
+    "v_in_high": 3.3,
+    "comparator_supply": 3.3
+  },
+  "fixes": {
+    "R116": {
+      "ref": "R116",
+      "value": 0,
+      "reason": "R116 (7.4k) was copied from the exact-value circuit by mistake; short it so that N032 -> R133 (6.8k) -> VCC."
+    },
+    "R75": {
+      "ref": "R75",
+      "value": 68000,
+      "reason": "IN_40 -> X17 NEG: drawn 6.9k is a x1/10 transcription error of 69.3k (CSV); E-series 68k."
+    },
+    "R81": {
+      "ref": "R81",
+      "value": 560000,
+      "reason": "IN_38 -> X17 POS: drawn 47k derives from the x1/10 transcription error (57.1k vs CSV 571k); E-series 560k."
+    },
+    "R100": {
+      "ref": "R100",
+      "value": 8000,
+      "split": [
+        4700,
+        3300
+      ],
+      "reason": "8.7k (IN_31 -> X18 POS) was left unrounded; replaced by series 4.7k + 3.3k = 8.0k."
+    },
+    "R16": {
+      "ref": "R16",
+      "value": 69300,
+      "reason": "Exact circuit, IN_40 -> X1 NEG: drawn 6.9k, CSV 69.3k (x1/10 transcription error)."
+    },
+    "R22": {
+      "ref": "R22",
+      "value": 571000,
+      "reason": "Exact circuit, IN_38 -> X1 POS: drawn 57.1k, CSV 571k (x1/10 transcription error)."
+    }
+  },
+  "circuits": {
+    "ideal": {
+      "source": "ideal",
+      "desc": "Synthetic: topology that realises the pruned weights exactly (V = 3.3 x model)."
+    },
+    "csv": {
+      "source": "csv",
+      "desc": "Synthetic: resistor_values_*.csv at full precision, as-built topology (GND 1k on POS)."
+    },
+    "exact": {
+      "select": "exact",
+      "fixes": [
+        "R16",
+        "R22"
+      ],
+      "desc": "Exact (theoretical) values, transcription errors R16/R22 fixed."
+    },
+    "exact_asdrawn": {
+      "select": "exact",
+      "fixes": [],
+      "desc": "Exact values as drawn. §3 regression and transcription-error reference."
+    },
+    "rnd": {
+      "select": "rnd",
+      "fixes": [
+        "R116",
+        "R75",
+        "R81",
+        "R100"
+      ],
+      "desc": "E-series version with all fixes. Used for cases 3/4."
+    },
+    "rnd_asdrawn": {
+      "select": "rnd",
+      "fixes": [
+        "R116"
+      ],
+      "desc": "E-series version as drawn + R116 fix. Used only for the §3 regression test."
+    }
+  },
+  "cases": [
+    {
+      "id": "0s",
+      "type": "model",
+      "output": "softmax",
+      "desc": "Keras model (pruned weights), softmax output. Baseline."
+    },
+    {
+      "id": "0r",
+      "type": "model",
+      "output": "relu",
+      "desc": "Keras model (pruned weights), output stage replaced by ReLU as in the circuit."
+    },
+    {
+      "id": "D1",
+      "type": "circuit",
+      "circuit": "ideal",
+      "rails": {
+        "vpos": null,
+        "vneg": null
+      },
+      "impedance_scale": 1,
+      "desc": "Diagnostic: ideal realisation of the weights, infinite rails.",
+      "diagnostic": true
+    },
+    {
+      "id": "D2",
+      "type": "circuit",
+      "circuit": "csv",
+      "rails": {
+        "vpos": null,
+        "vneg": null
+      },
+      "impedance_scale": 1,
+      "desc": "Diagnostic: CSV resistors (full precision), as-built topology, infinite rails.",
+      "diagnostic": true
+    },
+    {
+      "id": "1inf",
+      "type": "circuit",
+      "circuit": "exact",
+      "rails": {
+        "vpos": null,
+        "vneg": null
+      },
+      "impedance_scale": 1,
+      "desc": "Exact resistors (R16/R22 fixed), infinite rails."
+    },
+    {
+      "id": "D3",
+      "type": "circuit",
+      "circuit": "exact_asdrawn",
+      "rails": {
+        "vpos": null,
+        "vneg": null
+      },
+      "impedance_scale": 1,
+      "desc": "Diagnostic: exact resistors as drawn (transcription errors), infinite rails.",
+      "diagnostic": true
+    },
+    {
+      "id": "1",
+      "type": "circuit",
+      "circuit": "exact",
+      "rails": {
+        "vpos": 5,
+        "vneg": -5
+      },
+      "impedance_scale": 1,
+      "desc": "Exact resistors (R16/R22 fixed), +/-5 V."
+    },
+    {
+      "id": "2",
+      "type": "circuit",
+      "circuit": "exact",
+      "rails": {
+        "vpos": 5,
+        "vneg": -1
+      },
+      "impedance_scale": 1,
+      "desc": "Exact resistors (R16/R22 fixed), +5/-1 V."
+    },
+    {
+      "id": "3",
+      "type": "circuit",
+      "circuit": "rnd",
+      "rails": {
+        "vpos": 5,
+        "vneg": -5
+      },
+      "impedance_scale": 1,
+      "desc": "E-series (R116/R75/R81/R100 fixed), +/-5 V."
+    },
+    {
+      "id": "4",
+      "type": "circuit",
+      "circuit": "rnd",
+      "rails": {
+        "vpos": 5,
+        "vneg": -1
+      },
+      "impedance_scale": 1,
+      "desc": "E-series (R116/R75/R81/R100 fixed), +5/-1 V."
+    }
+  ]
+}
