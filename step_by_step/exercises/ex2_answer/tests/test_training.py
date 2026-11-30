@@ -21,6 +21,7 @@ XOR_RELU = (0, 0.05, 1000)
 NAND_STEP = (0, 0.5, 50)
 XOR_STEP = (4, 0.5, 300)
 L2_LAMBDA = 1e-3
+L1_LAMBDA = 1e-4
 
 # 再現性テストの許容誤差: 同じ計算を 2 回するだけなので、ほぼ完全に一致するはず
 SAME_REL = 1e-12
@@ -41,11 +42,16 @@ def weight_norm(mlp):
     return float(np.sqrt(sum(np.sum(neuron.weights**2) for neuron in mlp.neurons())))
 
 
-def train(layer_sizes, activation, targets, setting, l2_lambda=0.0):
+def weight_l1_norm(mlp):
+    """全ニューロンの重み(バイアスを除く)の絶対値の和。"""
+    return float(sum(np.sum(np.abs(neuron.weights)) for neuron in mlp.neurons()))
+
+
+def train(layer_sizes, activation, targets, setting, l2_lambda=0.0, l1_lambda=0.0):
     """設定 (シード, 学習率, エポック数) で MLP を作って学習し、(MLP, 損失の履歴) を返す。"""
     seed, learning_rate, epochs = setting
     mlp = MLP(layer_sizes, seed=seed, activation=activation)
-    history = mlp.train(X, targets, epochs, GradientDescent(learning_rate), l2_lambda)
+    history = mlp.train(X, targets, epochs, GradientDescent(learning_rate), l2_lambda, l1_lambda)
     return mlp, history
 
 
@@ -168,6 +174,43 @@ def test_l2_learns_xor_with_smaller_weights():
     assert accuracy(plain, X, Y_XOR) == 1.0
     assert accuracy(regularized, X, Y_XOR) == 1.0
     assert weight_norm(regularized) < weight_norm(plain)
+
+
+@pytest.mark.stage2
+def test_l1_learns_xor_with_smaller_l1_norm():
+    """L1 正則化ありでも XOR を学習でき、重みの絶対値の和は正則化なしより小さく抑えられる。
+
+    条件: XOR_SIGMOID の設定で、l1_lambda=0(なし)と L1_LAMBDA(あり)の 2 通り学習する。
+    期待:
+        - どちらも正解率 100%。
+        - 学習後の重みの絶対値の和(weight_l1_norm)が、L1 ありの方が小さい。
+    """
+    # ヒント:
+    # - test_l2_learns_xor_with_smaller_weights と同じ流れ
+    # - train() ヘルパーでは l1_lambda をキーワード引数で指定できる: train(..., l1_lambda=L1_LAMBDA)
+    plain, _ = train([2, 2, 1], "sigmoid", Y_XOR, XOR_SIGMOID)
+    regularized, _ = train([2, 2, 1], "sigmoid", Y_XOR, XOR_SIGMOID, l1_lambda=L1_LAMBDA)
+    assert accuracy(plain, X, Y_XOR) == 1.0
+    assert accuracy(regularized, X, Y_XOR) == 1.0
+    assert weight_l1_norm(regularized) < weight_l1_norm(plain)
+
+
+@pytest.mark.stage2
+def test_l1_and_l2_learn_xor_with_smaller_weights():
+    """L1 と L2 を併用しても XOR を学習でき、重みは正則化なしより小さく抑えられる。
+
+    条件: XOR_SIGMOID の設定で、正則化なしと、l2_lambda=L2_LAMBDA・l1_lambda=L1_LAMBDA の
+        2 通り学習する。
+    期待:
+        - どちらも正解率 100%。
+        - L1+L2 の方が、weight_norm と weight_l1_norm のどちらも小さい。
+    """
+    plain, _ = train([2, 2, 1], "sigmoid", Y_XOR, XOR_SIGMOID)
+    regularized, _ = train([2, 2, 1], "sigmoid", Y_XOR, XOR_SIGMOID, L2_LAMBDA, L1_LAMBDA)
+    assert accuracy(plain, X, Y_XOR) == 1.0
+    assert accuracy(regularized, X, Y_XOR) == 1.0
+    assert weight_norm(regularized) < weight_norm(plain)
+    assert weight_l1_norm(regularized) < weight_l1_norm(plain)
 
 
 @pytest.mark.stage3

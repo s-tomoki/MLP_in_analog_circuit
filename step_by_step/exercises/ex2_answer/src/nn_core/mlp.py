@@ -95,16 +95,18 @@ class MLP:
         """
         return np.array([self.forward(x) for x in np.asarray(inputs, dtype=float)])
 
-    def compute_gradients(self, x, y, l2_lambda: float = 0.0) -> float:
+    def compute_gradients(self, x, y, l2_lambda: float = 0.0, l1_lambda: float = 0.0) -> float:
         """1 サンプルについて、目的関数の勾配を全ニューロンに求める。重みはまだ変更しない。
 
-        目的関数は J = L + (l2_lambda / 2) × (全ニューロンの重みの二乗和)。
+        目的関数は J = L + l1_lambda × (全ニューロンの重みの絶対値の和)
+                         + (l2_lambda / 2) × (全ニューロンの重みの二乗和)。
         L は squared_error。バイアスは正則化の対象外。
 
         Args:
             x: 入力。shape (layer_sizes[0],)。
             y: 正解。shape (layer_sizes[-1],)。
-            l2_lambda: L2 正則化の強さ λ。0 なら正則化なし。
+            l2_lambda: L2 正則化の強さ λ2。0 なら L2 正則化なし。
+            l1_lambda: L1 正則化の強さ λ1。0 なら L1 正則化なし。
 
         Returns:
             このサンプルの損失 L(正則化項は含めない)。
@@ -117,21 +119,33 @@ class MLP:
             errors = layer.backward(errors)
 
         for neuron in self.neurons():
-            neuron.grad_weights = neuron.grad_weights + l2_lambda * neuron.weights
+            neuron.grad_weights = (
+                neuron.grad_weights
+                + l2_lambda * neuron.weights
+                + l1_lambda * np.sign(neuron.weights)
+            )
         return loss
 
-    def train_step(self, x, y, optimizer: Optimizer, l2_lambda: float = 0.0) -> float:
+    def train_step(
+        self, x, y, optimizer: Optimizer, l2_lambda: float = 0.0, l1_lambda: float = 0.0
+    ) -> float:
         """1 サンプルで勾配を求め、optimizer でパラメータを 1 回更新する。
 
         Returns:
             更新前のパラメータでのこのサンプルの損失 L。
         """
-        loss = self.compute_gradients(x, y, l2_lambda)
+        loss = self.compute_gradients(x, y, l2_lambda, l1_lambda)
         optimizer.step(self)
         return loss
 
     def train(
-        self, inputs, targets, epochs: int, optimizer: Optimizer, l2_lambda: float = 0.0
+        self,
+        inputs,
+        targets,
+        epochs: int,
+        optimizer: Optimizer,
+        l2_lambda: float = 0.0,
+        l1_lambda: float = 0.0,
     ) -> list[float]:
         """全サンプルを先頭から順に 1 つずつ使って更新することを、epochs 回繰り返す。
 
@@ -140,7 +154,8 @@ class MLP:
             targets: shape (N, layer_sizes[-1]) の配列。
             epochs: 繰り返す回数。
             optimizer: パラメータの更新に使う最適化手法。
-            l2_lambda: L2 正則化の強さ λ。
+            l2_lambda: L2 正則化の強さ λ2。
+            l1_lambda: L1 正則化の強さ λ1。
 
         Returns:
             エポックごとの損失(そのエポックで train_step が返した損失の平均)のリスト。長さ epochs。
@@ -151,7 +166,7 @@ class MLP:
         for _ in range(epochs):
             total = 0.0
             for x, y in zip(inputs, targets):
-                total += self.train_step(x, y, optimizer, l2_lambda)
+                total += self.train_step(x, y, optimizer, l2_lambda, l1_lambda)
             history.append(total / len(inputs))
         self.loss_history.extend(history)
         return history

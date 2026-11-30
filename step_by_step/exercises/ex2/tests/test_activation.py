@@ -61,7 +61,7 @@ def test_sigmoid_derivative_matches_numerical_derivative(u):
     # ヒント:
     # - h を小さな値(1e-6)にして、σ(u + h) と σ(u - h) の差を 2h で割ると、u での傾きの近似になる
     # - pytest.approx の rel(相対誤差)と abs(絶対誤差)を指定して比べる
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage3
@@ -90,7 +90,7 @@ def test_relu_derivative():
     # - u = 0 では本来微分できないが、この課題では 0 とする約束(README 参照)
     # - 配列を 1 つ作って relu_derivative に渡し、期待する 0 / 1 の並びと比べる
     # - スカラーでも確かめる
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage4
@@ -117,7 +117,7 @@ def test_step_derivative_is_sigmoid_derivative():
     # ヒント:
     # - いくつかの u(負・0・正)で step_derivative と sigmoid_derivative を計算して比べる
     # - 「0 ではない」ことも assert で確かめると、STE の意味がはっきりする
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage1

@@ -5,7 +5,7 @@
 
 import numpy as np
 import pytest
-from nn_core import Layer
+from nn_core import Layer, sigmoid_derivative
 
 
 @pytest.mark.stage1
@@ -49,7 +49,7 @@ def test_backward_returns_sum_over_neurons():
     # ヒント:
     # - forward の後、各ニューロンの u は layer.neurons[i].u で取り出せる
     # - 期待値は、δ_i を計算して δ_i × W[i] を足し合わせて作る(for 文でも、W.T @ δ でもよい)
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage1
@@ -63,4 +63,4 @@ def test_backward_sets_gradients_of_every_neuron():
     # ヒント:
     # - 生成直後の grad_weights はゼロ配列(test_neuron.py 参照)
     # - backward 後に、各ニューロンについて「0 ではない要素がある」ことを確かめる(np.any が使える)
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")

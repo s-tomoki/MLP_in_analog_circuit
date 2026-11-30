@@ -5,7 +5,7 @@
 
 import numpy as np
 import pytest
-from nn_core import squared_error
+from nn_core import squared_error, squared_error_grad
 
 
 @pytest.mark.stage1
@@ -35,4 +35,4 @@ def test_squared_error_grad_matches_numerical_gradient():
     # - pred をコピーして k 番目の要素だけ +h / -h した配列を作り、squared_error の差を 2h で割る
     # - これを k = 0, 1, 2 について繰り返し、数値微分の配列を作る
     # - 解析的な勾配(squared_error_grad)と pytest.approx で比べる
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")

@@ -9,7 +9,7 @@
 
 import numpy as np
 import pytest
-from nn_core import Neuron, sigmoid
+from nn_core import Neuron, sigmoid, sigmoid_derivative
 
 
 def make_neuron(activation="sigmoid"):
@@ -70,7 +70,7 @@ def test_backward_gradients_match_hand_calculation():
     # ヒント:
     # - make_neuron() でニューロンを作り、forward([1.0, 2.0]) してから backward(0.8) を呼ぶ
     # - grad_weights と grad_bias を、docstring の手計算の値と pytest.approx で比べる
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage1
@@ -83,7 +83,7 @@ def test_backward_returns_error_for_inputs():
     # ヒント:
     # - backward の戻り値を変数に受け取って、手計算の値と比べる
     # - 戻り値は「前の層のニューロンの出力」に対する勾配になる(入力に対する勾配ではなく重みを掛ける)
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage1
@@ -96,7 +96,7 @@ def test_backward_does_not_change_weights():
     # ヒント:
     # - backward の前後で weights と bias を比べる
     # - 「値が同じ」ことを確かめるので、np.testing.assert_array_equal が使える
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage3
@@ -109,7 +109,7 @@ def test_backward_relu_inactive_gives_zero_gradient():
     # ヒント:
     # - make_neuron("relu") で ReLU のニューロンを作る
     # - u <= 0 なら ReLU の導関数は 0 なので、δ も 0 になるはず
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage4
@@ -123,4 +123,4 @@ def test_backward_step_uses_sigmoid_derivative():
     # ヒント:
     # - make_neuron("step") で step のニューロンを作る
     # - 期待値は sigmoid_derivative(0.3) を使って計算する
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")

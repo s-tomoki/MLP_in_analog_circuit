@@ -89,7 +89,7 @@ def test_neurons_iterates_all_neurons_in_order():
     """neurons() は、入力に近い層から順に全ニューロンを返す。
 
     条件: MLP([2, 3, 2]) の neurons() をリストにする。
-    期待: 長さ 5 で、先頭 3 個が 1 層目、残り 2 個が 2 層目のニューロン(同じオブジェクト)。
+    期待: 長さ 5 で、先頭 3 個が layers[0]、残り 2 個が layers[1] のニューロン(同じオブジェクト)。
     """
     mlp = MLP([2, 3, 2], seed=0)
     neurons = list(mlp.neurons())
