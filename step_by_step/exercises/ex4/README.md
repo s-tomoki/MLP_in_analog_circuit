@@ -7,7 +7,7 @@
 - テスト用のデータで正解率を測り、学習した重みを **配布の重みと同じ形の npz** に書き出す。この npz は課題 3 の変換スクリプトで抵抗値の表にできます。
 
 この課題はマイルストーン 2 の課題です。課題 3(重みから抵抗値への変換)と、ソフト担当の中で分担して並行に進めてください。
-ここで作る部品(one-hot、正解率、重みの書き出しと読み込み)は、課題 5(配布の重みからの再学習)でも使います。
+ここで作る部品(one-hot、判定)と、用意した部品(正解率、重みの書き出しと読み込み)は、課題 5(配布の重みからの再学習)でも使います。
 
 ## 2. 背景
 
@@ -20,7 +20,7 @@ MNIST は 28×28 の手書き数字の画像です。回路の入力を減らす
 3. 0.5 より大きければ 1、それ以外は 0 にする。
 
 画素は行優先に並べます。画素 k は (行, 列) = (k // 7, k % 7) で、課題 3 の画素の番号と同じです。 この単元では ‘0’ と ‘1’ の 2
-クラスだけを使います。件数は学習用 12,665 件、テスト用 2,115 件です。 この前処理をする部品は講師が用意してあります(3.3)。
+クラスだけを使います。件数は学習用 12,665 件、テスト用 2,115 件です。 この前処理をする部品は既に用意してあります(3.3)。
 
 ### 2.2 [49, 2, 2] の MLP と出力層
 
@@ -76,11 +76,11 @@ $$ \log p_k = (o_k - \max_j o_j) - \log \sum_j e^{o_j - \max_j o_j} $$
    Copy-Item ..\ex2\src\nn_core\*.py src\nn_core\
    ```
 
-   コピーしないままテストを実行すると、pytest は「src/nn_core/**init**.py がありません」と表示して止まります。
+   コピーしないままテストを実行すると、pytest は「`src/nn_core/__init__.py` がありません」と表示して止まります。
 
-2. **データセット。** MNIST のファイル `mnist.npz`(約 11 MB)を `ex4/`
-   に置きます(課題のファイルと一緒に配布します。見つからなければ講師に聞いてください)。 中身は 28×28 の元の画像(0〜255 の uint8、10
-   クラス)で、前処理は講師の部品が行います。 `mnist.npz` がないと、MNIST を使うテストはスキップ(SKIPPED)になります。
+2. **データセット。** MNIST のファイル `mnist.npz`(約 11 MB)を `ex4/`に置きます(課題のファイルと一緒に配布します)。 中身は
+   28×28 の元の画像(0〜255 の uint8、10 クラス)で、前処理は既にコードに含まれています。 `mnist.npz` がないと、MNIST
+   を使うテストはスキップ(SKIPPED)になります。
 
 ### 3.2 段階 1: nn_core の拡張
 
@@ -104,22 +104,25 @@ pytest -m stage1 -v
 
 ### 3.3 段階 2: MNIST での学習
 
-#### 講師が用意した部品(完成品。中身は変えなくてよい)
+#### 用意した部品(完成品。中身は変えなくてよい)
 
 | ファイル | 関数 | 内容 |
 | --- | --- | --- |
 | `src/mnist_data.py` | `load_dataset(path, classes=(0, 1))` | npz を読み、'0' と '1' だけを取り出して前処理する。`(x_train, y_train, x_test, y_test)` を返す。`x_*` は shape `(N, 49)` の 0.0 / 1.0、`y_*` は shape `(N,)` のラベル(クラス '0' は 0、'1' は 1) |
 |  | `load_mnist`・`select_classes`・`preprocess` | `load_dataset` の中で使う部品(読み込み、クラスの抽出、2.1 の前処理) |
 | `src/plot.py` | `plot_learning_curve(losses, train_accuracies, test_accuracies, path, title=None)` | エポックごとの損失と正解率の記録を受け取り、学習曲線の図を PNG に保存する。画面のない環境でも動く |
+| `src/weights_io.py` | `save_weights(params, path)` | `MLP.get_weights()` の重みを、配布の重みと同じ形の npz(4.4)に書き出す |
+|  | `load_weights(path)` | npz の重みを読み、`MLP.set_weights()` に渡せる形にする(課題 5 で配布の重みを読み込むときにも使う) |
+|  | `weights_to_arrays`・`arrays_to_weights` | 上の 2 つの中で使う部品(nn_core の形 ⇔ npz の形。重みを転置する) |
+| `src/classifier.py` | `accuracy(outputs, labels)` | 正解率。自分で作る `predict_classes` を使う |
 
-`tests/test_mnist_data.py` は、これらの部品のテストです(参照用。変更しなくてよい)。
+`tests/test_mnist_data.py` は、データの部品のテストです(参照用。変更しなくてよい)。
 
 #### 自分で作るもの(ひな形は例。従わなくてよい)
 
 | ファイル | 内容 | 状態 |
 | --- | --- | --- |
-| `src/classifier.py` | one-hot への変換 `one_hot`、判定 `predict_classes`、正解率 `accuracy` | ひな形 |
-| `src/weights_io.py` | nn_core の重み ⇔ npz の変換 `weights_to_arrays`・`arrays_to_weights`、書き出し `save_weights`、読み込み `load_weights` | ひな形 |
+| `src/classifier.py` | one-hot への変換 `one_hot`、判定 `predict_classes`(`accuracy` は完成品) | ひな形 |
 | `src/main.py` | コマンドライン引数の解析 `parse_args`(完成品)、MLP を作る `build_mlp`、学習と記録 `train_and_evaluate`、全体の流れ `main` | ひな形 |
 
 なるべく多くのグループが完了できるよう **ひな形** を配布しますが、例として示すだけなので、**従わなくてかまいません**。
@@ -127,13 +130,13 @@ pytest -m stage1 -v
 です(4.2〜4.4)。
 
 各関数の docstring に、引数と戻り値の型・形と例が書いてあります。`raise NotImplementedError` の部分を実装してください。
-`classifier.py` → `weights_io.py` → `main.py` の順に進めると、前の関数を使って後の関数を作れます。
+`classifier.py` → `main.py` の順に進めると、前の関数を使って後の関数を作れます。
 
 ### 3.4 進め方の例
 
 1. 3.1 の準備をして、`pytest -v` を実行する。段階 1 のテストとスモークテストが失敗することを確かめる。
 2. 段階 1 を実装し、`pytest -m stage1 -v` がすべて通ることを確かめる。
-3. 段階 2 の `classifier.py`・`weights_io.py`・`main.py` を実装する。自分で小さな例を作って確かめながら進めるとよい。
+3. 段階 2 の `classifier.py`・`main.py` を実装する。自分で小さな例を作って確かめながら進めるとよい。
 4. `pytest -v` がすべて通ることを確かめる。
 5. 既定の設定(25 エポック)で学習し、正解率・学習曲線・書き出した重みを確かめる。
 6. 書き出した重みを課題 3 のスクリプトで抵抗値の表にしてみる(5)。
@@ -229,8 +232,9 @@ npz にします。
 | `layer_1_weights` | (2, 2) | `W1[j, k]` は隠れニューロン j から出力 k(クラス '0'・'1')への重み |
 | `layer_1_bias` | (2,) | 出力層のバイアス |
 
-**`nn_core` の `get_weights()` が返す W の形は (ニューロン数, 入力の数) で、npz とは逆向き**
-です。書き出すときと読み込むときに転置してください。 `layer_1_weights` は (2, 2) なので、転置を忘れても形では気付けません。
+**`nn_core` の `get_weights()` が返す W の形は (ニューロン数, 入力の数) で、npz とは逆向き** です。この転置は
+`weights_io.py` の `save_weights`・`load_weights` が行うので、`get_weights()` の戻り値をそのまま
+`save_weights` に渡せばよいです。
 
 **学習曲線(`--plot`)** は PNG です。`plot.py` の `plot_learning_curve` を呼ぶだけでよいです。
 
@@ -245,9 +249,9 @@ python src/main.py --weights ../ex4/model_weights.npz --pixels 23,24,31 --out re
 
 ハードの回路に載せるのは、課題 5 で再学習した重みです。ここでは、自分で学習した重みでも変換できることを確かめましょう。
 
-課題 5 では、配布の重みを読み込んで学習を続けます。`load_weights` などの読み込みを作ったら、**課題 3 の
-`model_weights.npz`(配布の重み)を読み込んで [49, 2, 2](ReLU / identity)の MLP に設定し、テスト用の正解率が
-0.9811(2,115 枚中 2,075 枚)になるか** 確かめておきましょう。 転置を忘れると、正解率が変わります(スモークテストは読み込みを確かめません)。
+課題 5 では、配布の重みを `load_weights` で読み込んで学習を続けます。試しに、**課題 3 の `model_weights.npz`(配布の重み)を
+`load_weights` で読み込んで [49, 2, 2](ReLU / identity)の MLP に `set_weights` し、テスト用の正解率が
+0.9811(2,115 枚中 2,075 枚)になるか** 確かめておきましょう。
 
 ## 6. テストについて
 
@@ -255,7 +259,7 @@ python src/main.py --weights ../ex4/model_weights.npz --pixels 23,24,31 --out re
 | --- | --- | --- |
 | `tests/test_nn_core_ext.py` | 段階 1 のユニットテスト(恒等関数、softmax、交差エントロピー、勾配の数値微分との比較、MLP の損失の選択と学習、後方互換) | `stage1` |
 | `tests/test_smoke.py` | 段階 2 のスモークテスト(`main.py` を実行して大まかな動作を確かめる) | `stage2` |
-| `tests/test_mnist_data.py` | 講師の部品(データの読み込みと前処理)のテスト。参照用で、変更しなくてよい | なし |
+| `tests/test_mnist_data.py` | 用意された部品(データの読み込みと前処理)のテスト。参照用で、変更しなくてよい | なし |
 
 どのテストも完成品です。変更しないでください。
 
@@ -279,7 +283,7 @@ python src/main.py --weights ../ex4/model_weights.npz --pixels 23,24,31 --out re
 `--seed` を変えて試し、正解率が上がるシードを `parse_args`
 の既定値(`DEFAULT_SEED`)にしてください(スモークテストは既定のシードで実行します)。
 
-> **注意: スモークテストは、大まかな動作だけを確かめます。** 25 エポックの学習の結果や、`classifier.py`・`weights_io.py` の関数を 1
+> **注意: スモークテストは、大まかな動作だけを確かめます。** 25 エポックの学習の結果や、`classifier.py` の関数を 1
 > つずつは確かめません。自分で小さな例を作って確かめてください。
 
 1 エポックの学習に 1 秒前後かかるので、スモークテスト全体は数秒〜十数秒かかります。
@@ -291,8 +295,7 @@ python src/main.py --weights ../ex4/model_weights.npz --pixels 23,24,31 --out re
 - softmax で最大値を引かない
 - 交差エントロピーの勾配を $t - p$ にする、log を忘れる
 - 恒等関数の導関数を 0 にする
-- one-hot のクラスの順を逆にする、正解率で argmin を使う
-- npz の重みを転置せずに書き出す
+- one-hot のクラスの順を逆にする、判定で argmin を使う
 
 ## 7. 実行方法
 
@@ -313,7 +316,7 @@ cd ex4
 pytest -v                          # すべて
 pytest -m stage1 -v                # 段階 1 のユニットテストだけ
 pytest -m stage2 -v                # 段階 2 のスモークテストだけ
-pytest -v tests/test_mnist_data.py # 講師の部品のテスト
+pytest -v tests/test_mnist_data.py # 既に用意された部品のテスト
 ```
 
 ### 学習
