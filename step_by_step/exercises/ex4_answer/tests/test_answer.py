@@ -8,6 +8,7 @@
 - one-hot と正解率の手計算の例。
 """
 
+import csv
 from pathlib import Path
 
 import numpy as np
@@ -15,6 +16,7 @@ import pytest
 from classifier import accuracy, one_hot, predict_classes
 from mnist_data import load_dataset
 from nn_core import MLP
+from predict import build_mlp, load_testvecs, predict_rows
 from weights_io import arrays_to_weights, load_weights, save_weights, weights_to_arrays
 
 DISTRIBUTED_WEIGHTS = Path(__file__).resolve().parent / "data" / "model_weights.npz"
@@ -184,3 +186,45 @@ def test_accuracy_uses_larger_output():
     outputs = np.array([[0.2, 1.5], [3.0, -1.0], [0.0, 0.1], [-2.0, -3.0]])
     assert predict_classes(outputs).tolist() == [1, 0, 1, 0]
     assert accuracy(outputs, np.array([1, 1, 1, 0])) == pytest.approx(0.75, abs=1e-12)
+
+
+KEY_DIR = Path(__file__).resolve().parent / "data" / "key"
+# (テストベクタ, key, key の列, --pixels)
+KEY_CASES = [
+    ("cp1_3in_8patterns.csv", "cp1_3in_8patterns_key.csv", "pred_3px_distributed", [23, 24, 31]),
+    ("cp2_7x7_0.csv", "cp2_7x7_0_key.csv", "pred_3px_distributed", [23, 24, 31]),
+    ("cp2_7x7_0.csv", "cp2_7x7_0_key.csv", "pred_6px_distributed", [16, 19, 23, 24, 31, 32]),
+    ("cp2_7x7_0.csv", "cp2_7x7_0_key.csv", "pred_49px", None),
+    ("cp2_7x7_1.csv", "cp2_7x7_1_key.csv", "pred_3px_distributed", [23, 24, 31]),
+    ("cp2_7x7_1.csv", "cp2_7x7_1_key.csv", "pred_6px_distributed", [16, 19, 23, 24, 31, 32]),
+    ("cp2_7x7_1.csv", "cp2_7x7_1_key.csv", "pred_49px", None),
+]
+
+
+@pytest.mark.parametrize(
+    "vecs_name, key_name, column, pixels", KEY_CASES, ids=[f"{c[0]}-{c[2]}" for c in KEY_CASES]
+)
+def test_predict_matches_key_files(vecs_name, key_name, column, pixels):
+    """predict.py の判定が、mlp_test_vectors.zip の key の配布の重みの列と一致する。
+
+    条件: tests/data/ のテストベクタと tests/data/key/ の key(git には入れない。zip から置く)で、
+        配布の重みと key の列に対応する --pixels で推論する。ファイルがなければスキップ。
+    期待: 判定が key の列と一致する。x2x3x4 の列がある key では、3 画素の bits とも一致する。
+    """
+    # Arrange
+    vecs_path = Path(__file__).resolve().parent / "data" / vecs_name
+    key_path = KEY_DIR / key_name
+    if not (vecs_path.is_file() and key_path.is_file()):
+        pytest.skip(f"{vecs_path.name} または key/{key_name} がないためスキップします")
+    with open(key_path, newline="", encoding="ascii") as f:
+        key = list(csv.DictReader(f))
+    mlp = build_mlp(DISTRIBUTED_WEIGHTS, pixels)
+
+    # Act
+    rows = predict_rows(mlp, load_testvecs(vecs_path), pixels)
+
+    # Assert
+    assert [r["id"] for r in rows] == [int(k["id"]) for k in key]
+    assert [r["pred"] for r in rows] == [int(k[column]) for k in key]
+    if pixels == [23, 24, 31]:
+        assert [r["bits"] for r in rows] == [k["x2x3x4"] for k in key]

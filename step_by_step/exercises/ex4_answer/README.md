@@ -15,19 +15,23 @@ ex4_answer/
     classifier.py            one_hot・predict_classes・accuracy(ex4/ では accuracy だけ完成品、ほかはひな形)
     weights_io.py            weights_to_arrays・arrays_to_weights・save_weights・load_weights(ex4/ と同じ完成品)
     main.py                  学習スクリプト(ex4/ ではひな形。parse_args だけ完成品)
+    predict.py               推論ツール(講師の部品、ex4/ と同じ。7 章)
   tests/
     conftest.py              ex4/ と同じ
     test_nn_core_ext.py      段階 1 のユニットテスト(ex4/ と同じ、31 件)
     test_mnist_data.py       講師の部品のテスト(ex4/ と同じ、14 件)
     test_smoke.py            スモークテスト(ex4/ と同じ、5 件)
-    test_answer.py           講師用の追加のテスト(9 件、配布しない)
+    test_predict.py          推論ツールのテスト(ex4/ と同じ、18 件)
+    test_answer.py           講師用の追加のテスト(16 件、配布しない)
     compat/                  ex2_answer のテスト(後方互換の確認、75 件)
-    data/model_weights.npz   配布の重み(model/mlp_in_keras/model_analysis_pooled_bin_01 と同じファイル)
+    data/model_weights.npz   配布の重み(model/mlp_in_keras/model_analysis_pooled_bin_01 と同じファイル。ex4/ にも置く)
+    data/*.csv               Pico 用のテストベクタ(git では管理しない。mlp_test_vectors.zip の pico/ から置く。ex4/ にも置く)
+    data/key/                テストベクタの正解表(git では管理しない。zip の key/ から置く。ex4/ には置かない)
 ```
 
 配布用の `ex4/` との違いは、`src/nn_core/` に中身がある・`classifier.py`(`one_hot`・`predict_classes`)と
-`main.py` が実装済み・ `tests/test_answer.py`・`tests/compat/`・`tests/data/` がある・`templates/`
-がない(解答は `src/nn_core/` そのもの)、の 4 点。
+`main.py` が実装済み・ `tests/test_answer.py`・`tests/compat/`・`tests/data/key/`
+がある・`templates/` がない(解答は `src/nn_core/` そのもの)、の 4 点。
 
 ### 1.1 nn_core に加えたもの(段階 1)
 
@@ -103,7 +107,7 @@ Intel Core Ultra 9 285K ・ Linux ・ Python 3.12 ・ NumPy 2.3 で測った値�
 | 1 エポックの学習(12,665 件、1 件ずつ更新) | 0.30 秒 |
 | 学習用とテスト用の正解率の計算(14,780 件の順伝播) | 0.05 秒 |
 | 25 エポック(main.py 全体、読み込み・図を含む) | 約 9 秒 |
-| `pytest`(ex4_answer の全テスト 134 件) | 約 4 秒 |
+| `pytest`(ex4_answer の全テスト 159 件) | 約 5 秒 |
 
 指示書の見込み(1 エポック 1 秒前後)より速い。実習室の PC では数倍かかる可能性があるので、学生向け README には「1 エポック 1 秒前後が目安」と書いた。
 
@@ -140,7 +144,7 @@ Intel Core Ultra 9 285K ・ Linux ・ Python 3.12 ・ NumPy 2.3 で測った値�
 
 ```text
 $ cd ex4_answer && pytest -q
-134 passed in 3.77s
+159 passed in 4.78s
 ```
 
 | テスト | 件数 | 結果 |
@@ -149,7 +153,8 @@ $ cd ex4_answer && pytest -q
 | `tests/test_nn_core_ext.py`(段階 1) | 31 | すべて合格 |
 | `tests/test_mnist_data.py`(講師の部品) | 14 | すべて合格 |
 | `tests/test_smoke.py`(スモークテスト) | 5 | すべて合格 |
-| `tests/test_answer.py`(講師用: 配布の重みで 2,075 / 2,115、書き出し → 読み込みで不変など) | 9 | すべて合格 |
+| `tests/test_predict.py`(推論ツール、7 章) | 18 | すべて合格 |
+| `tests/test_answer.py`(講師用: 配布の重みで 2,075 / 2,115、書き出し → 読み込みで不変、predict.py と key の照合など) | 16 | すべて合格 |
 
 ### 4.2 配布用の ex4 のテスト
 
@@ -158,10 +163,11 @@ $ cd ex4_answer && pytest -q
 | 状態 | 結果 |
 | --- | --- |
 | 配布のまま(`src/nn_core/` が空) | テストを始めずに停止。`ERROR: src/nn_core/__init__.py がありません。ex2 で作った nn_core を src/nn_core/ にコピーしてください` |
-| ex2_answer の nn_core を入れただけ(段階 1 なし) | `pytest -m stage1`: 29 失敗・ 2 合格(合格は後方互換の 2 件)。全体: 34 失敗・ 16 合格 |
+| ex2_answer の nn_core を入れただけ(段階 1 なし) | `pytest -m stage1`: 29 失敗・ 2 合格(合格は後方互換の 2 件)。全体: 43 失敗・ 25 合格(predict のテストも段階 1 の恒等関数がないと失敗する) |
 | ex4_answer の nn_core、`main.py` などはひな形のまま | 段階 1 は全合格、スモークテスト 5 件がすべて失敗 |
-| すべて解答に置き換え | 50 件すべて合格 |
-| すべて解答に置き換え、`mnist.npz` なし | 44 合格・ 6 スキップ(MNIST を読むテストだけスキップ) |
+| すべて解答に置き換え | 68 件すべて合格 |
+| すべて解答に置き換え、`mnist.npz` なし | 62 合格・ 6 スキップ(MNIST を読むテストだけスキップ) |
+| すべて解答に置き換え、`tests/data/*.csv` なし | 63 合格・ 5 スキップ(テストベクタを読む predict のテストだけスキップ) |
 
 ### 4.3 既定値での学習と ex3 への受け渡し
 
@@ -230,6 +236,12 @@ $ cd ex4_answer && pytest -q
 テストは `ex4/mnist.npz` だけを探す。ファイル名を変える場合は、`tests/conftest.py` の `MNIST_PATH` と `main.py` の
 `--data` の既定値もそろえて変える。
 
+**Pico 用のテストベクタ** も git では管理しない(`.gitignore` で除外)。配布の前に、`mlp_test_vectors.zip` の
+`pico/*.csv`(4 つ)を `ex4/tests/data/` と `ex4_answer/tests/data/` に、`key/*.csv` を
+`ex4_answer/tests/data/key/` にだけ置く。 **key は ex4/ に置かない**(`pred_3px_retrained` など、ex5
+で学生が調べる答えが入っている)。 ex4/ のテストは、配布の重みでの判定を `tests/test_predict.py` の中に定数で持っているので、key
+がなくても動く。
+
 ## 6. 指示書からの変更点
 
 | 指示書 | この解答 | 理由 |
@@ -240,7 +252,43 @@ $ cd ex4_answer && pytest -q
 | ex1 ・ ex2 のテストで後方互換を確かめる | ex2 のテストだけ | 1.2 のとおり、ex1 のテストは ex2 の nn_core でも通らない |
 | main が学習曲線の図を描く(`--plot` の既定値 `learning_curve.png`) | `--plot` は任意。指定したときだけ図を保存し、スモークテストでは確かめない | 講師の指示 |
 | 配布の重みは課題のディレクトリに置く | `tests/data/model_weights.npz` | `main.py` の `--out` の既定値 `model_weights.npz` で上書きされないように |
+| (追加の指示書)predict.py の `id` は空行も数える CSV の行番号 | 空行は飛ばし、ベクタだけを 1 から数える | Pico の primary(`load_vectors`)は空行を飛ばし、REPL に `[n/N]` を出す。これと同じにした(講師との相談で決定)。配布の CSV には空行がないので、結果は同じ |
+| (追加の指示書)テストに使う CSV と key を同梱する | CSV と key は git に入れず、配布の前に置く。期待する判定はテストのコードに書く | テストベクタは git に含めない方針のため(講師との相談で決定)。key には ex5 の答えが入っているため |
+| (追加の指示書)重みの読み込みは学生の部品 | `weights_io.py` は完成品 | 先に講師の指示で完成品にしたため。predict.py は `load_weights` を使う |
 
 指示書にない追加: 交差エントロピーが大きな出力で nan にならないことのテスト(1.1)、`--data`
 のファイルがないときにトレースバックを出さずに終わることのスモークテスト(ex3 に合わせた)、 `test_answer.py` の one-hot
 ・正解率・重みの変換の小さな例。
+
+## 7. 推論ツール predict.py
+
+追加の指示書(`ex4_addendum_predict.md`)で加えた講師の部品。ex4/ と ex4_answer/ に同じものを置き、ex5 も引き継ぐ。 与えた重みを
+[49, 2, 2](ReLU / identity)の MLP に読み込み(`weights_io.load_weights`)、Pico 用のテストベクタの各行について
+`id, bits, o0, o1, y, y_volt_ideal, pred` を表示する(`--out` で CSV)。`--pixels`
+を指定すると、ほかの画素の入力層の重みを 0 にしてから推論する。表示は小数 4 桁、CSV は小数 6 桁。
+
+### 7.1 確かめた結果
+
+| 確かめたこと | 結果 |
+| --- | --- |
+| 配布の重み・`--pixels 23,24,31`・`cp1_3in_8patterns.csv` | 判定 1, 1, 1, 1, 1, 1, 1, 0(ID 8 = 100 だけ '0')。key の `pred_3px_distributed` と一致 |
+| 配布の重み・`--pixels 16,19,23,24,31,32`・`cp2_7x7_0.csv`・`cp2_7x7_1.csv` | key の `pred_6px_distributed` と一致 |
+| 配布の重み・`--pixels` なし・`cp2_7x7_*` | key の `pred_49px` と一致 |
+| 配布の重み・`--pixels 23,24,31`・`cp2_7x7_*`(`test_answer.py` だけ) | key の `pred_3px_distributed` と一致、`bits` が key の `x2x3x4` と一致 |
+| 空行(空白だけの行、CRLF を含む)のある CSV | 空行を飛ばし、id は 1, 2, 3 |
+| 49 列でない行、0 / 1 以外の値 | 行番号(空行も数えたファイルの行番号)つきの英語のメッセージで終了コード 2 |
+| 不正な `--pixels`、存在しない重み・ CSV | トレースバックを出さずに終了コード 2 |
+| `--pixels` で使わない画素の値を変える | 出力が変わらない(`--pixels` なしでは変わる) |
+| o0 = o1 になる重み | `pred` = 0、`y` = 0 |
+
+`ex4/tests/test_predict.py` の期待値は、key
+の配布の重みの列(`pred_3px_distributed`・`pred_6px_distributed`・`pred_49px`)を
+定数にしたもの。`ex4_answer/tests/test_answer.py` の `test_predict_matches_key_files` は、key があれば
+key のファイルと直接照合する。
+
+predict.py に誤りを 1 つずつ入れて確かめた: 空行も数える・判定を `>=` にする・`--pixels` で重みを 0 にしない・`bits` の順を逆にする・
+y を o0 − o1 にする・ id を 0 から数える・判定を逆にする・ 0 / 1 以外の値を通す。どれも `test_predict.py` が検出した (`>=` は
+o0 = o1 の重みのテストを足して検出できるようにした)。
+
+学生向け README(5.2)には、使い方・列の意味・ CP2 での使い方(Pico の `[n/N]` と `id` が対応)・`y_volt_ideal`
+は参考値で実機は LTspice と比べることを書いた。**どのパターンの判定が変わるかなどの答えは書いていない**。

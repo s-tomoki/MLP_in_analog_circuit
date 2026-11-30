@@ -115,6 +115,7 @@ pytest -m stage1 -v
 |  | `load_weights(path)` | npz の重みを読み、`MLP.set_weights()` に渡せる形にする(課題 5 で配布の重みを読み込むときにも使う) |
 |  | `weights_to_arrays`・`arrays_to_weights` | 上の 2 つの中で使う部品(nn_core の形 ⇔ npz の形。重みを転置する) |
 | `src/classifier.py` | `accuracy(outputs, labels)` | 正解率。自分で作る `predict_classes` を使う |
+| `src/predict.py` | (コマンドライン) | 推論ツール。与えた重みで、Pico 用のテストベクタごとの判定を表示する(5.2) |
 
 `tests/test_mnist_data.py` は、データの部品のテストです(参照用。変更しなくてよい)。
 
@@ -238,7 +239,9 @@ npz にします。
 **学習曲線(`--plot`)** は **任意** です。作る場合は、`--plot` を指定したときだけ、`plot.py` の
 `plot_learning_curve` を呼んで PNG に保存すればよいです。スモークテストは図を確かめません。
 
-## 5. 課題 3 への渡し方
+## 5. 重みを使うツール
+
+### 5.1 課題 3 への渡し方
 
 書き出した npz は、課題 3 の `--weights` にそのまま渡せます。
 
@@ -253,6 +256,49 @@ python src/main.py --weights ../ex4/model_weights.npz --pixels 23,24,31 --out re
 `load_weights` で読み込んで [49, 2, 2](ReLU / identity)の MLP に `set_weights` し、テスト用の正解率が
 0.9811(2,115 枚中 2,075 枚)になるか** 確かめておきましょう。
 
+### 5.2 推論ツール predict.py
+
+与えた重みで、Pico 用のテストベクタ(CSV)の 1 行ごとに、出力層の値と判定を表示します。配布の重み・自分で学習した重み(課題 4)・再学習した重み(課題
+5)のどれでも使えます。 nn_core の恒等関数を使うので、**段階 1 を終えてから** 使ってください(`main.py` は使いません)。 配布の重みは、課題 3 の
+`model_weights.npz` と同じものが `tests/data/model_weights.npz` にもあります。
+
+```bash
+python src/predict.py --weights model_weights.npz --pixels 23,24,31 --testvecs tests/data/cp1_3in_8patterns.csv
+python src/predict.py --weights model_weights.npz --pixels 16,19,23,24,31,32 --testvecs tests/data/cp2_7x7_0.csv --out pred_6in_0.csv
+```
+
+| 引数 | 説明 | デフォルト |
+| --- | --- | --- |
+| `--weights` | 重みの npz(配布の重みと同じ 4 つのキー)。[49, 2, 2](隠れ層 ReLU、出力層 identity)の MLP に読み込む | (必須) |
+| `--pixels` | 回路で使う画素の番号(コンマ区切り、課題 3 と同じ書き方)。指定すると、**それ以外の画素の入力層の重みを 0 にしてから** 推論する(回路はその画素しか見ないので、回路と同じ条件になる) | なし(重みをそのまま使う) |
+| `--testvecs` | Pico 用のテストベクタの CSV(ヘッダなし、1 行 49 列の 0 / 1、行優先) | (必須) |
+| `--out` | 表を CSV(ASCII)にも書き出す | なし |
+
+テストベクタ 1 行ごとに、次の列の表を表示します(`--out` のときは同じ列の CSV)。最後に、件数と、判定が '0'・'1' の件数を表示します。
+
+| 列 | 内容 |
+| --- | --- |
+| `id` | テストベクタの番号(1 から)。空行は数えない。**Pico(primary)の REPL に出る `[n/N]` の n と同じ** |
+| `bits` | `--pixels` の画素の値を、番号の小さい順に並べた 0 / 1 の文字列(例 `101`)。`--pixels` がなければ空欄 |
+| `o0`・`o1` | 出力層の値(softmax の前) |
+| `y` | (o1 − o0) × 0.25。回路の出力 y に当たる(重みの単位) |
+| `y_volt_ideal` | 3.3 × y。入力の 1 を 3.3 V としたときの理想的な電圧(参考値) |
+| `pred` | 判定。o1 > o0 なら 1、そうでなければ 0 |
+
+テストベクタの CSV は、Pico に置くものと同じです(`tests/data/` に
+`cp1_3in_8patterns.csv`・`cp2-1_3in_7patterns.csv`・`cp2_7x7_0.csv`・`cp2_7x7_1.csv` を同梱)。
+49 列でない行や 0 / 1 以外の値があると、行番号つきのメッセージを表示してエラーで終わります。
+
+使い方:
+
+- **CP2 で「ソフトの判定」を出す。** Pico に置いた CSV を `--testvecs` に、回路で使う画素を `--pixels` に指定します(3 入力は
+  `23,24,31`、6 入力は `16,19,23,24,31,32`)。 回路に入れたベクタの番号(Pico の `[n/N]` の n)と `id`
+  が対応するので、回路の判定(LED)と `pred` を `id` ごとに比べます。
+- **重みによって判定がどう変わるかを調べる。** 同じテストベクタで、配布の重み・自分で学習した重み・再学習した重みを比べてみましょう(例: 3 入力の 8
+  パターンのうち、再学習でどれの判定が変わるか)。
+- **`y_volt_ideal` は参考値です。** オペアンプの出力の頭打ちや、抵抗を手持ちの値に丸めた影響は考えていません。実機で測った電圧は、LTspice
+  のシミュレーションの値と比べてください。
+
 ## 6. テストについて
 
 | ファイル | 内容 | マーカー |
@@ -260,6 +306,7 @@ python src/main.py --weights ../ex4/model_weights.npz --pixels 23,24,31 --out re
 | `tests/test_nn_core_ext.py` | 段階 1 のユニットテスト(恒等関数、softmax、交差エントロピー、勾配の数値微分との比較、MLP の損失の選択と学習、後方互換) | `stage1` |
 | `tests/test_smoke.py` | 段階 2 のスモークテスト(`main.py` を実行して大まかな動作を確かめる) | `stage2` |
 | `tests/test_mnist_data.py` | 用意された部品(データの読み込みと前処理)のテスト。参照用で、変更しなくてよい | なし |
+| `tests/test_predict.py` | 推論ツール `predict.py` のテスト。参照用で、変更しなくてよい。段階 1 を終えると通る(`tests/data/` の CSV がなければ一部をスキップ) | なし |
 
 どのテストも完成品です。変更しないでください。
 
@@ -317,6 +364,7 @@ pytest -v                          # すべて
 pytest -m stage1 -v                # 段階 1 のユニットテストだけ
 pytest -m stage2 -v                # 段階 2 のスモークテストだけ
 pytest -v tests/test_mnist_data.py # 既に用意された部品のテスト
+pytest -v tests/test_predict.py    # 推論ツールのテスト
 ```
 
 ### 学習

@@ -12,3 +12,6 @@ venv/
 /step_by_step/exercises/ex4*/mnist.npz
 /step_by_step/exercises/ex4*/model_weights.npz
 /step_by_step/exercises/ex4*/learning_curve.png
+# ex4: Pico test vectors and their keys (from mlp_test_vectors.zip) are not kept in git
+/step_by_step/exercises/ex4*/tests/data/*.csv
+/step_by_step/exercises/ex4*/tests/data/key/
