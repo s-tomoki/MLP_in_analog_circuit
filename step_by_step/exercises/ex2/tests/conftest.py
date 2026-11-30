@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 STAGES = {
     "stage1": "段階1: シグモイド関数と学習(誤差逆伝播法・勾配降下法)",
-    "stage2": "段階2: L2 正則化",
+    "stage2": "段階2: L2 正則化と L1 正則化",
     "stage3": "段階3: ReLU 関数",
     "stage4": "段階4: ステップ関数(Straight-Through Estimator)",
 }

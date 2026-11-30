@@ -19,7 +19,7 @@ TARGETS = {
 DEFAULT_HIDDEN = {"nand": [], "xor": [2]}
 
 # (gate, activation) ごとの推奨設定: (シード, 学習率, エポック数)
-# 既定の隠れ層・L2 の有無(--l2-lambda 0.001)どちらでも正解率 100% になることを確認済み
+# 既定の隠れ層で、正則化なし / L1 / L2 / L1+L2(既定の λ)のどれでも正解率 100% になることを確認済み
 RECOMMENDED = {
     ("nand", "sigmoid"): (0, 0.5, 500),
     ("nand", "relu"): (0, 0.05, 300),
@@ -58,12 +58,20 @@ def parse_args():
         help="Hidden layer sizes, e.g. '--hidden 3' or '--hidden 4 4'. "
         "'--hidden' alone means no hidden layer (default: nand=none, xor=2).",
     )
+    parser.add_argument("--l1", action="store_true", help="Enable L1 weight regularization.")
+    parser.add_argument(
+        "--l1-lambda",
+        type=float,
+        default=0.0001,
+        help="L1 regularization strength, used only when --l1 is set (default: 0.0001).",
+    )
     parser.add_argument("--l2", action="store_true", help="Enable L2 weight regularization.")
     parser.add_argument(
         "--l2-lambda",
         type=float,
         default=0.001,
-        help="L2 regularization strength, used only when --l2 is set (default: 0.001).",
+        help="L2 regularization strength, used only when --l2 is set (default: 0.001). "
+        "Combine with --l1 to use both (L1+L2).",
     )
     parser.add_argument("--seed", type=int, default=None, help="Default: recommended seed.")
     parser.add_argument(
@@ -83,9 +91,11 @@ def parse_args():
 
 def main():
     args = parse_args()
+    l1_lambda = args.l1_lambda if args.l1 else 0.0
     l2_lambda = args.l2_lambda if args.l2 else 0.0
-    l2_tag = f"l2_{args.l2_lambda}" if args.l2 else "no_l2"
-    run_name = f"{args.gate}_{args.activation}_{l2_tag}_seed{args.seed}"
+    reg_tags = [f"l1_{l1_lambda}"] * args.l1 + [f"l2_{l2_lambda}"] * args.l2
+    reg_tag = "_".join(reg_tags) or "no_reg"
+    run_name = f"{args.gate}_{args.activation}_{reg_tag}_seed{args.seed}"
     targets = TARGETS[args.gate]
 
     layer_sizes = [2, *args.hidden, 1]
@@ -98,25 +108,26 @@ def main():
     optimizer = GradientDescent(args.learning_rate)
     print(
         f"gate={args.gate}  layers={layer_sizes}  activations={mlp.activations}  "
-        f"l2_lambda={l2_lambda}  seed={args.seed}  lr={args.learning_rate}  epochs={args.epochs}"
+        f"l1_lambda={l1_lambda}  l2_lambda={l2_lambda}  "
+        f"seed={args.seed}  lr={args.learning_rate}  epochs={args.epochs}"
     )
 
     # Train, printing the loss about 10 times
     log_every = max(1, args.epochs // 10)
     for start in range(0, args.epochs, log_every):
         n = min(log_every, args.epochs - start)
-        history = mlp.train(INPUTS, targets, n, optimizer, l2_lambda)
+        history = mlp.train(INPUTS, targets, n, optimizer, l2_lambda, l1_lambda)
         print(f"Epoch {start + n:6d}  loss: {history[-1]:.6f}")
 
     predicted = mlp.predict(INPUTS)[:, 0]
     predicted_binary = (predicted > 0.5).astype(int)
     accuracy = np.mean(predicted_binary == targets[:, 0])
-    print("\n x1 x2 | output  (> 0.5) target")
+    print("\n x0 x1 | output  (> 0.5) target")
     for x, y, yb, t in zip(INPUTS.astype(int), predicted, predicted_binary, targets[:, 0]):
         mark = "" if yb == t else "  <- mismatch"
         print(f"  {x[0]}  {x[1]} | {y:7.4f}    {yb}       {int(t)}{mark}")
     print("\nTrained weights:")
-    for i, (W, b) in enumerate(mlp.get_weights(), start=1):
+    for i, (W, b) in enumerate(mlp.get_weights()):
         print(f"Layer {i}: W={np.round(W, 4).tolist()}  b={np.round(b, 4).tolist()}")
 
     # Plot the decision boundary and the learning curve
@@ -141,8 +152,8 @@ def main():
         edgecolors="k",
     )
     ax_boundary.set_title(f"{args.gate.upper()} Decision Boundary")
-    ax_boundary.set_xlabel("Input 1")
-    ax_boundary.set_ylabel("Input 2")
+    ax_boundary.set_xlabel("Input 0")
+    ax_boundary.set_ylabel("Input 1")
     ax_boundary.set_aspect("equal")
 
     ax_loss.plot(np.arange(1, len(mlp.loss_history) + 1), mlp.loss_history)
@@ -154,7 +165,8 @@ def main():
 
     param_text = (
         f"layers={layer_sizes}  activation={args.activation}"
-        f"(out: {mlp.activations[-1]})  l2_lambda={l2_lambda}  seed={args.seed}  "
+        f"(out: {mlp.activations[-1]})  l1_lambda={l1_lambda}  l2_lambda={l2_lambda}  "
+        f"seed={args.seed}  "
         f"lr={args.learning_rate}  epochs={args.epochs}  accuracy={accuracy:.2f}\n"
         "left: background = MLP output (> 0.5) / points = target (red=0, blue=1)"
     )

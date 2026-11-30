@@ -5,7 +5,7 @@
 - 課題 1 では重みを手で与えました。この課題では、**データから重みを自動で決める(学習する)** 仕組みを実装します。
 - 誤差逆伝播法(バックプロパゲーション)で損失の勾配を求め、勾配降下法で重みを更新する流れを、自分でコードに書いて理解する。
 - 「学習 = 損失を最小にする **最適化問題**」「勾配降下法 = その問題を解く **最適化手法** の 1 つ」という見方を身につける。
-- 活性化関数(シグモイド・ ReLU ・ステップ)や L2 正則化の違いが、学習にどう影響するかを確かめる。
+- 活性化関数(シグモイド・ ReLU ・ステップ)や正則化(L1 ・ L2 ・ L1+L2)の違いが、学習にどう影響するかを確かめる。
 - 自分でテストを書き、実装が正しいことを **数値微分との比較** や **再現性** で確かめる方法を学ぶ。
 
 ## 2. 背景
@@ -21,8 +21,9 @@ $$ L = \frac{1}{2} \sum_k (\hat{y}_k - y_k)^2, \qquad \frac{\partial L}{\partial
 
 ### 2.2 1 つのニューロンの逆伝播
 
-ニューロンの順伝播は $u = \sum_i w_i x_i + b$、$y = f(u)$ でした($f$ は活性化関数)。
-逆伝播では、後ろ(出力側)から「損失をこのニューロンの出力で偏微分した値」 $e = \partial L / \partial y$ を受け取り、連鎖律で次を求めます。
+ニューロンの順伝播は $u = \sum_i w_i x_i + b$、$a = f(u)$ でした($f$ は活性化関数、$a$ はこのニューロンの出力)。
+出力層のニューロンでは、$a$ がネットワークの出力 $\hat{y}$ の 1 つの要素になります。
+逆伝播では、後ろ(出力側)から「損失をこのニューロンの出力で偏微分した値」 $e = \partial L / \partial a$ を受け取り、連鎖律で次を求めます。
 
 $$ \delta = e \cdot f'(u) $$
 
@@ -52,19 +53,35 @@ $$ \frac{\partial L}{\partial w_i} = \delta \, x_i, \qquad \frac{\partial L}{\pa
 $$ w \leftarrow w - \eta \frac{\partial J}{\partial w}, \qquad b \leftarrow b - \eta
 \frac{\partial J}{\partial b} $$
 
-この課題では 1 サンプルごとに更新します(このやり方は **確率的勾配降下法(SGD)** とも呼ばれます)。 サンプルは毎エポック、先頭から同じ順番で使います。
+この課題では 1 サンプルごとに更新します(このやり方は **逐次更新**、または **オンライン学習** と呼ばれます)。 サンプルは毎エポック、先頭から同じ順番で使います。
+なお、サンプルの順番を毎エポックランダムに入れ替えて、1 サンプル(または少数のサンプル)ずつ更新するやり方は **確率的勾配降下法(SGD)** と呼ばれます。
 
 最適化手法は `Optimizer` の `step` を実装したクラスとして作るので、`MLP` を変えずに別の手法(例: モーメンタム法)に差し替えられます。
 
-### 2.5 L2 正則化
+### 2.5 正則化(L2 ・ L1 ・ L1+L2)
 
-重みが大きくなりすぎるのを防ぐため、目的関数に重みの二乗和を加えます(バイアスは含めません)。
+重みが大きくなりすぎるのを防ぐため、目的関数に重みの大きさを表す項(正則化項)を加えます(バイアスは含めません)。 この課題では次の 3 通りを扱います。
 
-$$ J = L + \frac{\lambda}{2} \sum_{\text{全ニューロン}} \lVert w \rVert^2, \qquad
-\frac{\partial J}{\partial w} = \frac{\partial L}{\partial w} + \lambda w $$
+| 名前 | 目的関数 $J$ | 重みの勾配 $\partial J / \partial w$ |
+| --- | --- | --- |
+| L2 正則化 | $L + \frac{\lambda_2}{2} \sum w^2$ | $\frac{\partial L}{\partial w} + \lambda_2 w$ |
+| L1 正則化 | $L + \lambda_1 \sum \lvert w \rvert$ | $\frac{\partial L}{\partial w} + \lambda_1 \operatorname{sign}(w)$ |
+| L1+L2(併用) | $L + \lambda_1 \sum \lvert w \rvert + \frac{\lambda_2}{2} \sum w^2$ | $\frac{\partial L}{\partial w} + \lambda_1 \operatorname{sign}(w) + \lambda_2 w$ |
 
-これは「最小にするもの」を変えるので、**最適化問題の側** の変更です。そのため `MLP.compute_gradients` で勾配に $\lambda w$
-を加え、`GradientDescent` は変えません。 学習曲線には正則化項を含めない $L$ を記録します。
+$\sum$ は全ニューロンのすべての重みについての和です。$\operatorname{sign}(w)$ は $w$ の符号で、$w > 0$ なら 1、$w < 0$
+なら $-1$ とします。 $\lvert w \rvert$ は $w = 0$ で折れ曲がっていて微分できないので、$w = 0$ のときは
+$\operatorname{sign}(0) = 0$ とします。
+
+- **L2** は、大きな重みほど強く 0 に引き戻します(引き戻す強さが $w$ に比例)。重み全体を小さく抑えます。
+- **L1** は、重みの大きさに関係なく、一定の強さ $\lambda_1$ で 0 に引き寄せます。そのため、小さな重みを 0 の近くまで押し込みやすくなります。
+- **L1+L2** は、2 つの正則化項を足したものです(Elastic Net とも呼ばれます)。目的関数への足し算なので、**勾配もそれぞれの勾配を足すだけ** です。
+
+これは「最小にするもの」を変えるので、**最適化問題の側** の変更です。そのため `MLP.compute_gradients` で勾配に正則化項の勾配を加え、
+`GradientDescent` は変えません。 学習曲線には正則化項を含めない $L$ を記録します。
+
+> **注意:** この課題のやり方(勾配に $\lambda_1 \operatorname{sign}(w)$ を足して勾配降下法で更新する)では、L1
+> 正則化を使っても重みは **ちょうど 0 にはなりません**。0 の近くまで小さくなった重みは、0 をまたいで $\pm\eta\lambda_1$
+> 程度の幅で行ったり来たりします。 重みをちょうど 0 にする(接続を取り除く)には、学習後に小さな重みを 0 にする「枝刈り」などの処理が別に必要です。
 
 ### 2.6 活性化関数と導関数
 
@@ -86,8 +103,9 @@ Estimator(STE)と呼びます。重みは 1 組だけで、順伝播と逆伝播
 
 ## 3. 課題の内容と進め方
 
-`src/nn_core/` の `raise NotImplementedError` の部分と、`tests/` の本体が `pass`
+`src/nn_core/` の `raise NotImplementedError` の部分と、`tests/` の本体が `pytest.skip(...)`
 になっているテスト関数を実装します。 課題 1 で実装した部分(`step`、`forward`、`set_weights` など)は、完成した状態で配布しています。
+引数の確認と例外(`ValueError`)の送出も、すべて配布済みです。
 
 | ファイル | 内容 |
 | --- | --- |
@@ -118,19 +136,26 @@ pytest -m stage1 -v
 python src/main.py --gate xor --activation sigmoid
 ```
 
-### 段階 2: L2 正則化
+### 段階 2: L2 正則化と L1 正則化
 
 | 実装する場所 | 穴埋めのテスト |
 | --- | --- |
 | `mlp.py`: `compute_gradients` の【段階 2】の部分 | `test_backprop.py`: `test_gradient_check_with_l2`、`test_l2_adds_lambda_times_weights_to_gradient` |
-|  | `test_training.py`: `test_l2_learns_xor_with_smaller_weights` |
+|  | `test_backprop.py`: `test_gradient_check_with_l1`、`test_l1_adds_lambda_times_sign_of_weights_to_gradient` |
+|  | `test_training.py`: `test_l2_learns_xor_with_smaller_weights`、`test_l1_learns_xor_with_smaller_l1_norm` |
+
+L1+L2
+のテスト(`test_l1_and_l2_gradients_add_up`、`test_l1_and_l2_learn_xor_with_smaller_weights`)は完成済みです。
 
 ```bash
 pytest -m "stage1 or stage2" -v
-python src/main.py --gate xor --activation sigmoid --l2
+python src/main.py --gate xor --activation sigmoid              # 正則化なし
+python src/main.py --gate xor --activation sigmoid --l2         # L2
+python src/main.py --gate xor --activation sigmoid --l1         # L1
+python src/main.py --gate xor --activation sigmoid --l1 --l2    # L1+L2
 ```
 
-L2 ありとなしで、学習後の重みの大きさ(`Trained weights`)と決定境界を比べてみましょう。
+正則化なし・ L2 ・ L1 ・ L1+L2 で、学習後の重みの大きさ(`Trained weights`)と決定境界を比べてみましょう。
 
 ### 段階 3: ReLU 関数
 
@@ -195,7 +220,7 @@ python src/main.py --gate xor --activation step
 | `inputs`, `u`, `output` | 直前の `forward` の入力・重み付き和 + バイアス・出力 |
 | `grad_weights`, `grad_bias` | 直前の `backward` で求めた勾配。生成直後は 0 |
 | `forward(inputs)` | 出力 $f(u)$ を `float` で返し、`inputs`・`u`・`output` を保存する(実装済み) |
-| `backward(error)` | `error` $= \partial L/\partial y$ から勾配を求めて保存し、$\delta w$ を返す。重みは変更しない |
+| `backward(error)` | `error` $= \partial L/\partial a$ から勾配を求めて保存し、$\delta w$ を返す。重みは変更しない |
 
 ### `Layer(num_neurons, num_inputs, rng=None, activation="sigmoid")`
 
@@ -211,9 +236,9 @@ python src/main.py --gate xor --activation step
 | `activations` | 各層の活性化関数の名前。隠れ層は `activation`、出力層は `output_activation`(`None` なら `activation`) |
 | `neurons()` | 入力に近い層から順に、全ニューロンを返す(実装済み) |
 | `predict(inputs)` | shape `(N, 入力数)` を受け取り shape `(N, 出力数)` を返す(実装済み) |
-| `compute_gradients(x, y, l2_lambda=0.0)` | 1 サンプルについて目的関数 $J$ の勾配を全ニューロンに求め、損失 $L$ を返す。重みは変更しない |
-| `train_step(x, y, optimizer, l2_lambda=0.0)` | 勾配を求めて `optimizer.step(self)` で 1 回更新し、更新前の損失 $L$ を返す |
-| `train(inputs, targets, epochs, optimizer, l2_lambda=0.0)` | 全サンプルを先頭から順に `train_step` することを `epochs` 回繰り返し、エポックの損失のリストを返す。 同じリストを `loss_history` の後ろにも追加する |
+| `compute_gradients(x, y, l2_lambda=0.0, l1_lambda=0.0)` | 1 サンプルについて目的関数 $J$ の勾配を全ニューロンに求め、損失 $L$ を返す。重みは変更しない |
+| `train_step(x, y, optimizer, l2_lambda=0.0, l1_lambda=0.0)` | 勾配を求めて `optimizer.step(self)` で 1 回更新し、更新前の損失 $L$ を返す |
+| `train(inputs, targets, epochs, optimizer, l2_lambda=0.0, l1_lambda=0.0)` | 全サンプルを先頭から順に `train_step` することを `epochs` 回繰り返し、エポックの損失のリストを返す。 同じリストを `loss_history` の後ろにも追加する |
 
 ### `optimizer.py`
 
@@ -237,8 +262,18 @@ python src/main.py --gate xor --activation step
 
 ### 完成済みのテストと穴埋めのテスト
 
-`tests/` には、完成済みのテストと、**本体が `pass` の穴埋めのテスト** が混ざっています。 穴埋めのテストは、docstring
+`tests/` には、完成済みのテストと、**穴埋めのテスト** が混ざっています。 穴埋めのテストは、docstring
 に「条件」と「期待」(何を確かめるか、許容誤差)、コメントに「ヒント」が書いてあるので、それに従って本体を書いてください。
+
+穴埋めのテストの本体は、次の 1 行だけになっています。
+
+```python
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
+```
+
+`pytest.skip` を実行したテストは、合格でも失敗でもなく **スキップ(SKIPPED)** として数えられます。 テストを書くときは、**この行を消してから**
+本体を書いてください(消し忘れると、書いた本体が実行されません)。 ヘルパー関数
+`numerical_gradients`(`test_backprop.py`)も同じ形になっていて、実装するまでは、これを使うテストもスキップされます。
 
 | ファイル | 内容 | 完成 / 穴埋め |
 | --- | --- | --- |
@@ -248,10 +283,17 @@ python src/main.py --gate xor --activation step
 | `test_layer.py` | 層の構成・逆伝播 | 2 / 2 |
 | `test_mlp.py` | MLP の構成・順伝播(課題 1 からの引き継ぎ) | 5 / 0 |
 | `test_optimizer.py` | 最適化手法 | 3 / 2 |
-| `test_backprop.py` | 勾配チェック(逆伝播と数値微分の比較)・ 1 回の更新 | 0 / 6 + ヘルパー 1 |
-| `test_training.py` | 学習の再現性・参照値・ NAND / XOR の学習 | 2 / 9 |
+| `test_backprop.py` | 勾配チェック(逆伝播と数値微分の比較)・正則化の勾配・ 1 回の更新 | 1 / 8 + ヘルパー 1 |
+| `test_training.py` | 学習の再現性・参照値・ NAND / XOR の学習 | 3 / 10 |
 
-> **注意: 本体が `pass` のテストは、何も確かめずに「合格」になります。** 全テストが合格していても、穴埋めのテストを書き終えていなければ課題は終わっていません。
+実行結果の最後の行で、残りの穴埋めの数が分かります。 **`skipped` が 0 件になるまで、課題は終わっていません。**
+
+```
+13 failed, 16 passed, 46 skipped in 1.20s     # 配布直後(46 は parametrize で展開した後の数)
+75 passed in 4.41s                            # 完成
+```
+
+`pytest -rs` とすると、スキップしたテストの一覧と理由が表示されます。
 
 書いたテストが本当に役に立つか確かめるには、**実装をわざと間違えて、テストが失敗するか** を見るのが確実です。 例えば `GradientDescent.step` の
 `-` を `+` に変える、`Neuron.backward` で $f'(u)$ を掛け忘れる、などを試してみましょう(確かめたら元に戻すこと)。
@@ -280,7 +322,7 @@ $$ \frac{\partial J}{\partial w} \approx \frac{J(w + h) - J(w - h)}{2h} $$
 ### 準備
 
 ```bash
-pip install numpy matplotlib pytest
+python -m pip install numpy matplotlib pytest
 ```
 
 ### テスト
@@ -299,8 +341,9 @@ pytest -v tests/test_backprop.py   # 1 つのファイルだけ
 NAND / XOR を学習させ、学習経過・予測・学習後の重みを表示して、決定境界と学習曲線の図を PNG に保存します。 `ex2/` ディレクトリで実行します。
 
 ```bash
-python src/main.py --gate xor --activation sigmoid          # → result_xor_sigmoid_no_l2_seed2.png
-python src/main.py --gate xor --activation relu --l2        # → result_xor_relu_l2_0.001_seed0.png
+python src/main.py --gate xor --activation sigmoid            # → result_xor_sigmoid_no_reg_seed2.png
+python src/main.py --gate xor --activation relu --l2          # → result_xor_relu_l2_0.001_seed0.png
+python src/main.py --gate xor --activation relu --l1 --l2     # → result_xor_relu_l1_0.0001_l2_0.001_seed0.png
 python src/main.py --gate nand --activation step
 ```
 
@@ -310,12 +353,23 @@ python src/main.py --gate nand --activation step
 | `--activation` | 隠れ層の活性化関数(`sigmoid` / `relu` / `step`) | `sigmoid` |
 | `--output-activation` | 出力層の活性化関数 | `--activation` と同じ |
 | `--hidden` | 隠れ層のニューロン数(例: `--hidden 3`、`--hidden 4 4`)。`--hidden` だけなら隠れ層なし | nand: なし、xor: 2 |
+| `--l1` | L1 正則化を有効にする | 無効 |
+| `--l1-lambda` | L1 正則化の強さ $\lambda_1$(`--l1` 指定時のみ有効) | `0.0001` |
 | `--l2` | L2 正則化を有効にする | 無効 |
-| `--l2-lambda` | L2 正則化の強さ $\lambda$(`--l2` 指定時のみ有効) | `0.001` |
-| `--seed` / `--learning-rate` / `--epochs` | シード・学習率・エポック数 | 下の推奨設定 |
+| `--l2-lambda` | L2 正則化の強さ $\lambda_2$(`--l2` 指定時のみ有効) | `0.001` |
 
-`--seed`・`--learning-rate`・`--epochs` を省略すると、次の **推奨設定**(既定の隠れ層で、L2 あり・なしのどちらでも正解率 100%
-になることを確認済み)を使います。
+正則化は `--l1` と `--l2` の組み合わせで選びます。
+
+| 正則化 | 指定する引数 |
+| --- | --- |
+| なし | (どちらも指定しない) |
+| L1 | `--l1` |
+| L2 | `--l2` |
+| L1+L2 | `--l1 --l2` |
+| `--seed` / `--learning-rate` / `--epochs` | シード・学習率・エポック数 |
+
+`--seed`・`--learning-rate`・`--epochs` を省略すると、次の **推奨設定** を使います。 既定の隠れ層と既定の $\lambda$
+で、正則化なし・ L1 ・ L2 ・ L1+L2 のどれでも正解率 100% になることを確認済みです。
 
 | `--gate` | `--activation` | シード | 学習率 | エポック数 |
 | --- | --- | --- | --- | --- |
@@ -339,6 +393,8 @@ python src/main.py --gate nand --activation step
 | `np.exp(a)` | 要素ごとの $e^a$ | `np.exp(0.0)` → `1.0` |
 | `np.clip(a, lo, hi)` | 各要素を `lo` 以上 `hi` 以下に切り詰める | `np.clip([-900, 3], -500, 500)` → `[-500, 3]` |
 | `np.maximum(a, b)` | 要素ごとの大きい方 | `np.maximum([-1, 2], 0)` → `[0, 2]` |
+| `np.abs(a)` | 要素ごとの絶対値 | `np.abs([-1.5, 2])` → `[1.5, 2]` |
+| `np.sign(a)` | 要素ごとの符号(正なら 1、負なら -1、0 なら 0) | `np.sign([-1.5, 0, 2])` → `[-1, 0, 1]` |
 | `np.zeros_like(a)` | `a` と同じ shape ・型の、0 で埋めた配列 |  |
 | `a.copy()` | 配列のコピー(元の配列を書き換えても影響を受けない) |  |
 | `a.T`、`A @ v` | 転置、行列とベクトルの積 | `W.T @ delta` |
@@ -352,6 +408,8 @@ python src/main.py --gate nand --activation step
 
 | API | 説明 |
 | --- | --- |
+| `pytest.skip(reason)` | その場でテストを中断し、スキップ(SKIPPED)として扱う。穴埋めのテストの目印に使っている |
+| `pytest -rs` | スキップしたテストの一覧と理由を、結果の最後に表示する |
 | `pytest.approx(expected, rel=..., abs=...)` | 実数や配列・リストを「ほぼ等しいか」で比べる。`rel` は相対誤差、`abs` は絶対誤差で、どちらかを満たせば等しいとみなす |
 | `@pytest.mark.stage1` | テストに「印(マーカー)」を付ける。`pytest -m stage1` で印の付いたテストだけを実行できる |
 | `pytest -m "stage1 or stage2"` | 複数のマーカーのどれかが付いたテストを実行する |
@@ -366,17 +424,20 @@ assert [1.0, 2.0000001] == pytest.approx([1.0, 2.0], rel=1e-6)
 
 ## 8. 評価基準
 
-1. `src/nn_core/` の穴埋めを実装し、`pytest` の全テストに合格すること。
+1. `src/nn_core/` の穴埋めを実装し、`pytest` の全テストに合格すること(`skipped` が 0 件であること)。
 2. `tests/` の穴埋めのテストを、docstring の条件・期待・許容誤差どおりに実装していること。 (完成済みのテストや、docstring
    の仕様は変更しないこと)
 3. 書いたテストが、実装をわざと間違えたときに失敗すること(「5. テストについて」参照)。
 4. 逆伝播で重みを変更せず、更新を `Optimizer` に任せる構成になっていること。
 5. `main.py` の推奨設定で、NAND / XOR を正解率 100% で学習できること。
 
-## 9. 発展課題(任意)
+## 9. より理解を深めるための発展的な話題
 
-1. `Optimizer` を継承して **モーメンタム法**(前回の更新量の一部を今回の更新に足す)を実装し、`GradientDescent` と学習曲線を比べよう。
-2. XOR をシグモイドで学習させるとき、隠れ層のニューロン数(`--hidden`)を 2 ・ 3 ・ 4 と変えて、学習に成功するシードの割合を調べよう。
-3. `--l2 --l2-lambda` を 0.001、0.01、0.1 と大きくしていくと、学習後の重み・決定境界・学習曲線はどう変わるか、 シグモイドと ReLU
+1. XOR をシグモイドで学習させるとき、隠れ層のニューロン数(`--hidden`)を 2 ・ 3 ・ 4 と変えて、学習に成功するシードの割合を調べよう。
+2. `--l2 --l2-lambda` を 0.001、0.01、0.1 と大きくしていくと、学習後の重み・決定境界・学習曲線はどう変わるか、 シグモイドと ReLU
    で調べよう。
-4. `--activation relu --output-activation sigmoid` のように、隠れ層と出力層で活性化関数を変えるとどうなるか試そう。
+3. `--activation relu --output-activation sigmoid` のように、隠れ層と出力層で活性化関数を変えるとどうなるか試そう。
+4. `--l1 --l1-lambda` を 0.0001、0.0003、0.001 と大きくしていくと、XOR(シグモイド・ステップ)の学習はどうなるか調べよう。
+   学習に失敗したときの重みの大きさも見てみよう。
+5. 正則化なし・ L1 ・ L2 で学習した後の重みを並べ、L1 と L2 で重みの分布(0 に近い重みの数や、大きな重みの残り方)がどう違うか比べよう。 また、L1
+   を強めても重みがちょうど 0 にならないことを確かめよう(2.5 節の注意)。

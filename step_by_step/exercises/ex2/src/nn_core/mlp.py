@@ -94,16 +94,18 @@ class MLP:
         """
         return np.array([self.forward(x) for x in np.asarray(inputs, dtype=float)])
 
-    def compute_gradients(self, x, y, l2_lambda: float = 0.0) -> float:
+    def compute_gradients(self, x, y, l2_lambda: float = 0.0, l1_lambda: float = 0.0) -> float:
         """1 サンプルについて、目的関数の勾配を全ニューロンに求める。重みはまだ変更しない。
 
-        目的関数は J = L + (l2_lambda / 2) × (全ニューロンの重みの二乗和)。
+        目的関数は J = L + l1_lambda × (全ニューロンの重みの絶対値の和)
+                         + (l2_lambda / 2) × (全ニューロンの重みの二乗和)。
         L は squared_error。バイアスは正則化の対象外。
 
         Args:
             x: 入力。shape (layer_sizes[0],)。
             y: 正解。shape (layer_sizes[-1],)。
-            l2_lambda: L2 正則化の強さ λ。0 なら正則化なし。
+            l2_lambda: L2 正則化の強さ λ2。0 なら L2 正則化なし。
+            l1_lambda: L1 正則化の強さ λ1。0 なら L1 正則化なし。
 
         Returns:
             このサンプルの損失 L(正則化項は含めない)。
@@ -115,11 +117,17 @@ class MLP:
         # 4. 出力層から入力層へ向かって(逆順に)、各層の backward に勾配を渡していく。
         #    ある層の backward の戻り値が、1 つ手前の層に渡す勾配になる
         # ヒント【段階 2】:
-        # - 逆伝播が終わったら、全ニューロンの grad_weights に l2_lambda × weights を加える
+        # - 逆伝播が終わったら、全ニューロンの grad_weights に正則化項の勾配を加える
         #   (バイアスには加えない)。全ニューロンは self.neurons() で順に取り出せる
+        # - L2 の分: l2_lambda × weights
+        # - L1 の分: l1_lambda × sign(weights)。sign は正なら 1、負なら -1、0 なら 0
+        #   (NumPy に要素ごとの符号を返す関数がある)
+        # - 両方を指定したとき(L1+L2)は、2 つを足し合わせるだけでよい
         raise NotImplementedError
 
-    def train_step(self, x, y, optimizer: Optimizer, l2_lambda: float = 0.0) -> float:
+    def train_step(
+        self, x, y, optimizer: Optimizer, l2_lambda: float = 0.0, l1_lambda: float = 0.0
+    ) -> float:
         """1 サンプルで勾配を求め、optimizer でパラメータを 1 回更新する。
 
         Returns:
@@ -127,11 +135,18 @@ class MLP:
         """
         # ヒント【段階 1】:
         # - compute_gradients で勾配を求め、optimizer.step(self) でパラメータを更新する
+        #   (l2_lambda・l1_lambda は compute_gradients にそのまま渡す)
         # - 戻り値は compute_gradients が返した損失
         raise NotImplementedError
 
     def train(
-        self, inputs, targets, epochs: int, optimizer: Optimizer, l2_lambda: float = 0.0
+        self,
+        inputs,
+        targets,
+        epochs: int,
+        optimizer: Optimizer,
+        l2_lambda: float = 0.0,
+        l1_lambda: float = 0.0,
     ) -> list[float]:
         """全サンプルを先頭から順に 1 つずつ使って更新することを、epochs 回繰り返す。
 
@@ -140,7 +155,8 @@ class MLP:
             targets: shape (N, layer_sizes[-1]) の配列。
             epochs: 繰り返す回数。
             optimizer: パラメータの更新に使う最適化手法。
-            l2_lambda: L2 正則化の強さ λ。
+            l2_lambda: L2 正則化の強さ λ2。
+            l1_lambda: L1 正則化の強さ λ1。
 
         Returns:
             エポックごとの損失(そのエポックで train_step が返した損失の平均)のリスト。長さ epochs。

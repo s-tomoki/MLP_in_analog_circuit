@@ -7,3 +7,8 @@ venv/
 # LTspice intermediate run dirs: .cir/.log are archived under results/<phase>/netlists/,
 # and .raw (250 MB+) is regenerable by re-running the phase.
 /circuit/mlp-analysis/work/
+
+# ex4: the MNIST file (11 MB) is handed out separately, and training writes its outputs here
+/step_by_step/exercises/ex4*/mnist.npz
+/step_by_step/exercises/ex4*/model_weights.npz
+/step_by_step/exercises/ex4*/learning_curve.png

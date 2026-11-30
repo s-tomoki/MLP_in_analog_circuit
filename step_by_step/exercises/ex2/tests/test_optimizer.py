@@ -88,7 +88,7 @@ def test_step_moves_parameters_against_gradient():
     # ヒント:
     # - GradientDescent(0.1) を作って step(mlp) を 1 回呼ぶ
     # - 更新後の重み・バイアスは mlp.layers[0].neurons[0] から取り出せる
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
 
 
 @pytest.mark.stage1
@@ -102,4 +102,4 @@ def test_update_amount_is_proportional_to_learning_rate():
     # ヒント:
     # - make_mlp_with_gradients() を 2 回呼んで、同じ状態の MLP を 2 つ作る
     # - 変化量 = 更新後 - 更新前。更新前の値はコピーして残しておく(配列は .copy())
-    pass
+    pytest.skip("未実装: この行を消して、テストの本体を書く")
