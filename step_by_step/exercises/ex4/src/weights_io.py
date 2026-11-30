@@ -1,4 +1,4 @@
-"""重みの書き出しと読み込み(nn_core の形 ⇔ 配布の重みの npz の形)。
+"""重みの書き出しと読み込み(nn_core の形 ⇔ 配布の重みの npz の形)。完成品(変更しなくてよい)。
 
 nn_core の MLP.get_weights() / set_weights() は、層ごとの (W, b) のリストを使う。
 W の形は (この層のニューロン数, 入力の数)。npz の layer_i_weights は
@@ -32,9 +32,11 @@ def weights_to_arrays(params):
         [49, 2, 2] の MLP → layer_0_weights (49, 2)、layer_0_bias (2,)、
         layer_1_weights (2, 2)、layer_1_bias (2,)
     """
-    # 層の番号 i と (W, b) を順に取り出し(enumerate)、W は転置して、
-    # どちらも DTYPE にして辞書に入れる
-    raise NotImplementedError
+    arrays = {}
+    for i, (W, b) in enumerate(params):
+        arrays[f"layer_{i}_weights"] = np.asarray(W, dtype=DTYPE).T.copy()
+        arrays[f"layer_{i}_bias"] = np.asarray(b, dtype=DTYPE).copy()
+    return arrays
 
 
 def arrays_to_weights(arrays):
@@ -50,10 +52,21 @@ def arrays_to_weights(arrays):
         ValueError: layer_0 のキーがない、重みとバイアスの片方しかない、
             または重みとバイアスの形が合わないとき。
     """
-    # 1. i = 0, 1, ... と、"layer_{i}_weights" があるあいだ繰り返す
-    # 2. 重みは転置して float64 に、バイアスは float64 にして、(W, b) をリストに加える
-    # 3. 1 層も読めなかった・形が合わないときは ValueError(メッセージは英語)
-    raise NotImplementedError
+    params = []
+    i = 0
+    while f"layer_{i}_weights" in arrays or f"layer_{i}_bias" in arrays:
+        w_key, b_key = f"layer_{i}_weights", f"layer_{i}_bias"
+        if w_key not in arrays or b_key not in arrays:
+            raise ValueError(f"both {w_key} and {b_key} are required")
+        W = np.asarray(arrays[w_key], dtype=float).T
+        b = np.asarray(arrays[b_key], dtype=float)
+        if W.ndim != 2 or b.shape != (W.shape[0],):
+            raise ValueError(f"{w_key} {W.T.shape} and {b_key} {b.shape} do not match")
+        params.append((W, b))
+        i += 1
+    if not params:
+        raise ValueError("no weights found (expected layer_0_weights and layer_0_bias)")
+    return params
 
 
 def save_weights(params, path):
@@ -65,10 +78,10 @@ def save_weights(params, path):
     戻り値:
         pathlib.Path: 書き出したファイルのパス。
     """
-    # weights_to_arrays で辞書にし、np.savez(f, **辞書) で書き出す。
-    # np.savez にパスを渡すと、拡張子が .npz でないとき勝手に .npz を足すので、
-    # open(path, "wb") で開いたファイル f を渡すとよい
-    raise NotImplementedError
+    path = Path(path)
+    with open(path, "wb") as f:  # np.savez は、パスで渡すと拡張子 .npz を勝手に足すため
+        np.savez(f, **weights_to_arrays(params))
+    return path
 
 
 def load_weights(path):
@@ -83,6 +96,5 @@ def load_weights(path):
         FileNotFoundError: ファイルがないとき。
         ValueError: arrays_to_weights と同じ。
     """
-    # with np.load(path) as data: の中で arrays_to_weights を呼ぶ
-    # (with の外では data の中身を読めないので、中で変換を済ませる)
-    raise NotImplementedError
+    with np.load(Path(path)) as data:
+        return arrays_to_weights({key: data[key] for key in data.files})

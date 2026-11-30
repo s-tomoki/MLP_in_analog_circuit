@@ -1,4 +1,7 @@
-"""ラベルと目標の変換、判定、正解率。ex5 でも使う。"""
+"""ラベルと目標の変換、判定、正解率。ex5 でも使う。
+
+accuracy は完成品(predict_classes を実装すると使える)。one_hot と predict_classes を実装する。
+"""
 
 import numpy as np
 
@@ -46,5 +49,4 @@ def accuracy(outputs, labels):
     例:
         accuracy([[0.2, 1.5], [3.0, -1.0]], [1, 1]) → 0.5
     """
-    # predict_classes の結果と labels を比べ、一致した割合を Python の float で返す
-    raise NotImplementedError
+    return float(np.mean(predict_classes(outputs) == np.asarray(labels)))

@@ -1,4 +1,4 @@
-"""重みの書き出しと読み込み(nn_core の形 ⇔ 配布の重みの npz の形)。
+"""重みの書き出しと読み込み(nn_core の形 ⇔ 配布の重みの npz の形)。完成品(変更しなくてよい)。
 
 nn_core の MLP.get_weights() / set_weights() は、層ごとの (W, b) のリストを使う。
 W の形は (この層のニューロン数, 入力の数)。npz の layer_i_weights は

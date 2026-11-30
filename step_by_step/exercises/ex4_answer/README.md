@@ -12,8 +12,8 @@ ex4_answer/
     nn_core/                 ex2_answer の nn_core に段階 1 を加えたもの
     mnist_data.py            講師の部品(ex4/ と同じ)
     plot.py                  講師の部品(ex4/ と同じ)
-    classifier.py            one_hot・predict_classes・accuracy(ex4/ ではひな形)
-    weights_io.py            weights_to_arrays・arrays_to_weights・save_weights・load_weights(ex4/ ではひな形)
+    classifier.py            one_hot・predict_classes・accuracy(ex4/ では accuracy だけ完成品、ほかはひな形)
+    weights_io.py            weights_to_arrays・arrays_to_weights・save_weights・load_weights(ex4/ と同じ完成品)
     main.py                  学習スクリプト(ex4/ ではひな形。parse_args だけ完成品)
   tests/
     conftest.py              ex4/ と同じ
@@ -25,9 +25,9 @@ ex4_answer/
     data/model_weights.npz   配布の重み(model/mlp_in_keras/model_analysis_pooled_bin_01 と同じファイル)
 ```
 
-配布用の `ex4/` との違いは、`src/nn_core/` に中身がある・`classifier.py`・`weights_io.py`・`main.py` が実装済み・
-`tests/test_answer.py`・`tests/compat/`・`tests/data/` がある・`templates/` がない(解答は
-`src/nn_core/` そのもの)、の 4 点。
+配布用の `ex4/` との違いは、`src/nn_core/` に中身がある・`classifier.py`(`one_hot`・`predict_classes`)と
+`main.py` が実装済み・ `tests/test_answer.py`・`tests/compat/`・`tests/data/` がある・`templates/`
+がない(解答は `src/nn_core/` そのもの)、の 4 点。
 
 ### 1.1 nn_core に加えたもの(段階 1)
 
@@ -198,11 +198,14 @@ $ cd ex4_answer && pytest -q
 | **読み込み(`load_weights`)で転置を忘れる** | 見逃し | 検出 | `test_distributed_weights_accuracy` |
 | **main で損失を指定し忘れる(二乗誤差で学習)** | 見逃し | 見逃し | − |
 
+`weights_io.py` は完成品として配布する(学生は書かない)ので、npz の書き出し・読み込みに関する誤り(表の * npz の転置、layer_1
+の転置、float64、読み込みの転置)は、 学生が `weights_io.py`
+を書き換えたときにだけ起きる。調べたのは、配布の部品を変えた場合にもテストが検出できるかの確認として。
+
 検出できなかった 2 つについて:
 
-- **読み込みの転置**: `main.py` は重みを読み込まないので、スモークテスト(コマンドラインの動作だけを見る)では確かめられない。ex5 で使うので、学生向け
-  README の 5 に「配布の重みを読み込んで 2,075 / 2,115
-  になるか確かめる」と書いた。ひな形に従わなくてよい課題なので、学生の関数を直接呼ぶテストは配布していない。
+- **読み込みの転置**: `main.py` は重みを読み込まないので、スモークテスト(コマンドラインの動作だけを見る)では確かめられない。 `load_weights`
+  は完成品として配布し、講師用の `test_distributed_weights_accuracy` で 2,075 / 2,115 になることを確かめてある。
 - **損失の指定忘れ**: 出力層 identity ・二乗誤差でも 1 エポックで 0.966 まで学習でき、スモークテストの基準を超える。1 エポック目の損失も
   0.112(交差エントロピー)と 0.086(二乗誤差)で近く、表示からは見分けにくい。コマンドラインの動作だけでは確かめられないので、テストは足していない。 提出された
   `main.py` で `loss="softmax_cross_entropy"` を指定しているかを目で確かめる。
