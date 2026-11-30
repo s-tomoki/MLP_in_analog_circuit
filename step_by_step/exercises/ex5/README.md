@@ -70,6 +70,71 @@ mlp.train(x_train, targets, 5, optimizer)   # MLP も GradientDescent も変え�
 
 `MaskedOptimizer` は勾配にマスクを掛けるだけで、実際の更新(学習率を掛けて引く)は包んだ `GradientDescent` が行います。
 
+#### クラス図
+
+`nn_core` のクラスと、課題 5 で加える `MaskedOptimizer` の関係です。
+この課題で使う属性・メソッドだけを示しています。
+GitHub や、Mermaid に対応したエディタ(VS Code の拡張機能など)で開くと図として表示されます。
+
+```mermaid
+classDiagram
+    direction LR
+    class MLP {
+        +list~Layer~ layers
+        +neurons() Iterator~Neuron~
+        +get_weights() list
+        +set_weights(params)
+        +compute_gradients(x, y) float
+        +train(inputs, targets, epochs, optimizer) list
+    }
+    class Layer {
+        +int num_neurons
+        +int num_inputs
+        +list~Neuron~ neurons
+        +get_weights() tuple
+    }
+    class Neuron {
+        +ndarray weights
+        +float bias
+        +ndarray grad_weights
+        +float grad_bias
+    }
+    class Optimizer {
+        <<abstract>>
+        +step(mlp)*
+    }
+    class GradientDescent {
+        +float learning_rate
+        +step(mlp)
+    }
+    class MaskedOptimizer {
+        <<課題 5 で追加>>
+        +Optimizer optimizer
+        +list masks
+        +step(mlp)
+    }
+    MLP "1" *-- "1..*" Layer : layers
+    Layer "1" *-- "1..*" Neuron : neurons
+    Optimizer <|-- GradientDescent : 継承
+    Optimizer <|-- MaskedOptimizer : 継承
+    MaskedOptimizer o-- "1" Optimizer : 包む
+    MLP ..> Optimizer : train が step を呼ぶ
+```
+
+図の読み方と、実装の手がかりです。
+
+- `MaskedOptimizer` は `Optimizer` を **継承** します。
+  `step(mlp)` を持つので、`GradientDescent` と同じように `MLP.train` に渡せます。
+- 同時に、別の `Optimizer`(例 `GradientDescent`)を属性 `optimizer` に **持ちます**(包む)。
+  継承と保持の両方の線があるのが Decorator の形です。
+- `MLP.train` は、1 サンプルごとに `compute_gradients` で各 `Neuron` の `grad_weights`・`grad_bias` を求め、`optimizer.step(mlp)` を呼びます。
+  `MaskedOptimizer` を渡すと、`MaskedOptimizer.step` → 包んだ `GradientDescent.step` の順に呼ばれます。
+- `MaskedOptimizer.step(mlp)` の中では、`mlp.layers` → `layer.neurons` とたどり、各 `Neuron` の `grad_weights` にマスクの行を掛けてから、`self.optimizer.step(mlp)` を呼びます。
+  `weights` や `bias` は直接変えません(変えるのは包んだ `Optimizer` です)。
+- `masks[k]` は `mlp.layers[k]` 用のマスクで、shape は `(layer.num_neurons, layer.num_inputs)` です。
+  `masks[k][j]` が、`mlp.layers[k].neurons[j].grad_weights` に掛ける行です。
+  `masks[k]` が `None` の層は、何も掛けません。
+
 ## 3. 課題の内容と進め方
 
 2 段階で進めます。
@@ -134,6 +199,7 @@ Copy-Item ..\ex4\tests\data\*.csv tests\data\
 `templates/nn_core_additions.py` に、`MaskedOptimizer` のひな形(名前・引数・ docstring と処理の短いコメント)と、`__init__.py` の変え方を書いてあります。
 `src/nn_core/optimizer.py` の `GradientDescent` の後ろに写して実装し、`__init__.py` から `from nn_core import MaskedOptimizer` で import できるようにしてください。
 名前・引数は 4.1 のとおりにします(ユニットテストがこの名前で呼びます)。
+ほかのクラスとの関係は、2.4 のクラス図を見てください。
 
 ```bash
 pytest -m stage1 -v
