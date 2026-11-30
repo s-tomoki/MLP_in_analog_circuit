@@ -92,8 +92,33 @@ Copy-Item ..\ex4\src\classifier.py, ..\ex4\src\weights_io.py src\
 
 コピーしないままテストを実行すると、pytest は「`src/nn_core/__init__.py` がありません」のように表示して止まります。
 
-**データセット。** 課題 4 と同じ `mnist.npz`(約 11 MB)を `ex5/` に置きます(課題のファイルと一緒に配布します)。 `mnist.npz`
-がないと、MNIST を使うテスト(スモークテスト)はスキップ(SKIPPED)になります。
+**データセット。** 次のファイルは課題のファイルに含まれていません(データセットとして別に配布します)。課題 4 と同じものです。次の場所に置いてください。
+
+| ファイル | 置く場所 | 使うところ |
+| --- | --- | --- |
+| `mnist.npz`(MNIST、約 11 MB) | `ex5/` | 再学習(`main.py` の `--data` の既定値)、スモークテスト |
+| `cp1_3in_8patterns.csv`・`cp2-1_3in_7patterns.csv`・`cp2_7x7_0.csv`・`cp2_7x7_1.csv`(Pico 用のテストベクタ) | `ex5/tests/data/` | 推論ツール `predict.py`(5.2) |
+
+```text
+ex5/
+  mnist.npz                     ← ここに置く
+  model_weights.npz             (同梱。配布の重み)
+  tests/data/
+    cp1_3in_8patterns.csv       ← ここに置く(4 つとも)
+    cp2-1_3in_7patterns.csv
+    cp2_7x7_0.csv
+    cp2_7x7_1.csv
+    model_weights.npz           (同梱。テスト用の配布の重み)
+```
+
+```powershell
+# PowerShell の例(課題 4 で置いたものをコピーする場合)。ex5/ で実行する
+Copy-Item ..\ex4\mnist.npz .
+Copy-Item ..\ex4\tests\data\*.csv tests\data\
+```
+
+`mnist.npz` がないと、MNIST を使うテスト(スモークテスト)はスキップ(SKIPPED)になります(合格に見えるので注意)。 テストベクタの CSV
+はテストでは使いませんが、5.2 の推論ツールで使います。
 
 ### 3.2 段階 1: MaskedOptimizer
 
@@ -241,7 +266,8 @@ python src/main.py --weights ../ex5/retrained_3in.npz --pixels 23,24,31 --out re
 ### 5.2 推論ツール predict.py で判定を調べる
 
 課題 4 の推論ツールを使うと、Pico 用のテストベクタごとに、出力層の値と判定を表示できます(使い方・列の意味は課題 4 の README の 5.2)。
-同じテストベクタで、**再学習の前(配布の重み)と後(再学習した重み)の判定** を比べてみましょう。
+同じテストベクタで、**再学習の前(配布の重み)と後(再学習した重み)の判定** を比べてみましょう。 テストベクタの CSV は、3.1 のとおり `tests/data/`
+に置いておきます。
 
 ```bash
 python src/predict.py --weights model_weights.npz --pixels 23,24,31 --testvecs tests/data/cp1_3in_8patterns.csv
@@ -308,8 +334,8 @@ CSV(`cp2-1_3in_7patterns.csv`・`cp2_7x7_0.csv`・`cp2_7x7_1.csv` など)を `--
 python -m pip install numpy matplotlib pytest
 ```
 
-3.1 のとおり、課題 4 の `nn_core`・`classifier.py`・`weights_io.py` をコピーし、`mnist.npz` を `ex5/`
-に置きます。
+3.1 のとおり、課題 4 の `nn_core`・`classifier.py`・`weights_io.py` をコピーし、データセット(別に配布)の
+`mnist.npz` を `ex5/` に、テストベクタの CSV(4 つ)を `ex5/tests/data/` に置きます。
 
 ### テスト
 

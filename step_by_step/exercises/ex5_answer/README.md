@@ -283,12 +283,16 @@ $ cd ex5_answer && pytest -q
 
 ## 5. 配布の方法
 
-`ex5.zip` には、git にある `ex5/` に加えて次を入れる(ex4 と同じ)。
+`mnist.npz` とテストベクタの CSV は、課題のファイルとは別に、データセットとして配布する。`ex5.zip` には入れない。 学生向け README の
+3.1(と 5.2 ・ 7)に、次の置き場所を書いた。
 
-- `mnist.npz`(約 11 MB、`step_by_step/mnist/data/mnist.npz`)を `ex5/` に。
-- `mlp_test_vectors.zip` の `pico/*.csv`(4 つ)を `ex5/tests/data/` に(推論ツールの例で使う)。
-  `key/*.csv` は `ex5_answer/tests/data/key/` にだけ置き、**ex5/ には置かない**(`pred_3px_retrained`
-  が課題 5 の答え)。
+- `mnist.npz`(約 11 MB、`step_by_step/mnist/data/mnist.npz`)→ `ex5/`。
+- Pico 用のテストベクタ(`mlp_test_vectors.zip` の `pico/*.csv`、4 つ)→
+  `ex5/tests/data/`(推論ツールで使う。テストでは使わない)。
+
+講師用の確認では、同じものを `ex5_answer/` と `ex5_answer/tests/data/` に置く。`key/*.csv` は
+`ex5_answer/tests/data/key/` にだけ置き、**学生に配布しない**(`pred_3px_retrained` が課題 5
+の答え)。データセットとして `mlp_test_vectors.zip` を配る場合は、`key/` を除いたものにする。
 
 `ex5/` の `src/nn_core/`・`src/classifier.py`・`src/weights_io.py` は空(差し替えの指示だけ)なので、学生は課題 4
 の自分のフォルダからコピーする。課題 4 を終えていない学生には、ex4_answer の部品を渡せば段階 1 から始められる(2.2 の 3 行目の状態)。
