@@ -2,7 +2,8 @@
 
 隠れ層は ReLU、出力層は恒等関数、損失は softmax と交差エントロピー。
 エポックごとに学習用の損失と、学習用・テスト用の正解率を表示する。
-最後に、重みを配布の重みと同じ形の npz に書き出し、学習曲線の図を PNG に保存する。
+最後に、重みを配布の重みと同じ形の npz に書き出す。
+--plot を指定したときは、学習曲線の図を PNG に保存する(任意)。
 
 例:
     python src/main.py
@@ -61,8 +62,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--plot",
         type=Path,
-        default=Path("learning_curve.png"),
-        help="Output PNG file of the learning curve (default: learning_curve.png).",
+        default=None,
+        help="Output PNG file of the learning curve (optional; default: no figure).",
     )
     args = parser.parse_args(argv)
     if args.epochs < 1:
@@ -108,7 +109,7 @@ def train_and_evaluate(mlp, data, epochs, optimizer):
 
 
 def main(argv=None):
-    """コマンドラインの引数で学習し、重みと学習曲線の図を書き出す。
+    """コマンドラインの引数で学習し、重みを書き出す(--plot を指定したときは学習曲線の図も)。
 
     戻り値:
         int: 終了コード。成功なら 0、データが読めない・出力が書けないときは 2。
@@ -121,7 +122,9 @@ def main(argv=None):
     #    train_and_evaluate で学習する
     # 4. テスト用の正解率を、次の形で表示する(スモークテストがこの行を読む):
     #    Test accuracy: 0.9825 (2078/2115)
-    # 5. save_weights で重みを args.out に書き出し、plot_learning_curve で図を args.plot に保存する
+    # 5. save_weights で重みを args.out に書き出す。
+    #    args.plot が None でなければ(--plot を指定したとき)、
+    #    plot_learning_curve で図を args.plot に保存する(図は任意。作らなくてもよい)
     #    (書けないときは OSError。1 と同じようにメッセージを表示して 2 を返す)
     # 6. 書き出したファイルのパスを表示して 0 を返す
     raise NotImplementedError

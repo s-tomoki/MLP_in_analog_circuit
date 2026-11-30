@@ -19,7 +19,7 @@ ex4_answer/
     conftest.py              ex4/ と同じ
     test_nn_core_ext.py      段階 1 のユニットテスト(ex4/ と同じ、31 件)
     test_mnist_data.py       講師の部品のテスト(ex4/ と同じ、14 件)
-    test_smoke.py            スモークテスト(ex4/ と同じ、6 件)
+    test_smoke.py            スモークテスト(ex4/ と同じ、5 件)
     test_answer.py           講師用の追加のテスト(9 件、配布しない)
     compat/                  ex2_answer のテスト(後方互換の確認、75 件)
     data/model_weights.npz   配布の重み(model/mlp_in_keras/model_analysis_pooled_bin_01 と同じファイル)
@@ -103,7 +103,7 @@ Intel Core Ultra 9 285K ・ Linux ・ Python 3.12 ・ NumPy 2.3 で測った値�
 | 1 エポックの学習(12,665 件、1 件ずつ更新) | 0.30 秒 |
 | 学習用とテスト用の正解率の計算(14,780 件の順伝播) | 0.05 秒 |
 | 25 エポック(main.py 全体、読み込み・図を含む) | 約 9 秒 |
-| `pytest`(ex4_answer の全テスト 135 件) | 約 4 秒 |
+| `pytest`(ex4_answer の全テスト 134 件) | 約 4 秒 |
 
 指示書の見込み(1 エポック 1 秒前後)より速い。実習室の PC では数倍かかる可能性があるので、学生向け README には「1 エポック 1 秒前後が目安」と書いた。
 
@@ -140,7 +140,7 @@ Intel Core Ultra 9 285K ・ Linux ・ Python 3.12 ・ NumPy 2.3 で測った値�
 
 ```text
 $ cd ex4_answer && pytest -q
-135 passed in 3.86s
+134 passed in 3.77s
 ```
 
 | テスト | 件数 | 結果 |
@@ -148,7 +148,7 @@ $ cd ex4_answer && pytest -q
 | `tests/compat/`(ex2_answer のテスト、後方互換) | 75 | すべて合格 |
 | `tests/test_nn_core_ext.py`(段階 1) | 31 | すべて合格 |
 | `tests/test_mnist_data.py`(講師の部品) | 14 | すべて合格 |
-| `tests/test_smoke.py`(スモークテスト) | 6 | すべて合格 |
+| `tests/test_smoke.py`(スモークテスト) | 5 | すべて合格 |
 | `tests/test_answer.py`(講師用: 配布の重みで 2,075 / 2,115、書き出し → 読み込みで不変など) | 9 | すべて合格 |
 
 ### 4.2 配布用の ex4 のテスト
@@ -158,10 +158,10 @@ $ cd ex4_answer && pytest -q
 | 状態 | 結果 |
 | --- | --- |
 | 配布のまま(`src/nn_core/` が空) | テストを始めずに停止。`ERROR: src/nn_core/__init__.py がありません。ex2 で作った nn_core を src/nn_core/ にコピーしてください` |
-| ex2_answer の nn_core を入れただけ(段階 1 なし) | `pytest -m stage1`: 29 失敗・ 2 合格(合格は後方互換の 2 件)。全体: 35 失敗・ 16 合格 |
-| ex4_answer の nn_core、`main.py` などはひな形のまま | 段階 1 は全合格、スモークテスト 6 件がすべて失敗 |
-| すべて解答に置き換え | 51 件すべて合格 |
-| すべて解答に置き換え、`mnist.npz` なし | 44 合格・ 7 スキップ(MNIST を読むテストだけスキップ) |
+| ex2_answer の nn_core を入れただけ(段階 1 なし) | `pytest -m stage1`: 29 失敗・ 2 合格(合格は後方互換の 2 件)。全体: 34 失敗・ 16 合格 |
+| ex4_answer の nn_core、`main.py` などはひな形のまま | 段階 1 は全合格、スモークテスト 5 件がすべて失敗 |
+| すべて解答に置き換え | 50 件すべて合格 |
+| すべて解答に置き換え、`mnist.npz` なし | 44 合格・ 6 スキップ(MNIST を読むテストだけスキップ) |
 
 ### 4.3 既定値での学習と ex3 への受け渡し
 
@@ -193,7 +193,6 @@ $ cd ex4_answer && pytest -q
 | npz の layer_1 だけ転置を忘れる | 検出 | 検出 | `test_reloaded_weights_give_same_accuracy` |
 | npz を float64 で書き出す | 検出 | 検出 | `test_weights_file_has_four_keys_and_shapes` |
 | main の隠れ層が sigmoid | 検出 | − | `test_reloaded_weights_give_same_accuracy` |
-| main が図を保存しない | 検出 | − | `test_learning_curve_png` |
 | main がデータのないときトレースバックを出す | 検出 | − | `test_missing_data_file_exits_with_error` |
 | **読み込み(`load_weights`)で転置を忘れる** | 見逃し | 検出 | `test_distributed_weights_accuracy` |
 | **main で損失を指定し忘れる(二乗誤差で学習)** | 見逃し | 見逃し | − |
@@ -239,6 +238,7 @@ $ cd ex4_answer && pytest -q
 | データのファイル名 `mnist_7x7_bin_compressed.npz` | `mnist.npz` | 中身は 28×28 の元の画像で、名前と合わないため(講師との相談で決定) |
 | 発展課題の前置き「今の形でもすでに SGD(ミニバッチの大きさ 1)」 | 「逐次更新(オンライン学習)。毎エポックランダムに選ぶ・入れ替えると SGD」 | 配布版 ex2 の README の用語に合わせた(講師との相談で決定) |
 | ex1 ・ ex2 のテストで後方互換を確かめる | ex2 のテストだけ | 1.2 のとおり、ex1 のテストは ex2 の nn_core でも通らない |
+| main が学習曲線の図を描く(`--plot` の既定値 `learning_curve.png`) | `--plot` は任意。指定したときだけ図を保存し、スモークテストでは確かめない | 講師の指示 |
 | 配布の重みは課題のディレクトリに置く | `tests/data/model_weights.npz` | `main.py` の `--out` の既定値 `model_weights.npz` で上書きされないように |
 
 指示書にない追加: 交差エントロピーが大きな出力で nan にならないことのテスト(1.1)、`--data`

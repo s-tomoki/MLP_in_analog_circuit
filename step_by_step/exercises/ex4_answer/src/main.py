@@ -2,7 +2,8 @@
 
 隠れ層は ReLU、出力層は恒等関数、損失は softmax と交差エントロピー。
 エポックごとに学習用の損失と、学習用・テスト用の正解率を表示する。
-最後に、重みを配布の重みと同じ形の npz に書き出し、学習曲線の図を PNG に保存する。
+最後に、重みを配布の重みと同じ形の npz に書き出す。
+--plot を指定したときは、学習曲線の図を PNG に保存する(任意)。
 
 例:
     python src/main.py
@@ -61,8 +62,8 @@ def parse_args(argv=None):
     parser.add_argument(
         "--plot",
         type=Path,
-        default=Path("learning_curve.png"),
-        help="Output PNG file of the learning curve (default: learning_curve.png).",
+        default=None,
+        help="Output PNG file of the learning curve (optional; default: no figure).",
     )
     args = parser.parse_args(argv)
     if args.epochs < 1:
@@ -121,7 +122,7 @@ def train_and_evaluate(mlp, data, epochs, optimizer):
 
 
 def main(argv=None):
-    """コマンドラインの引数で学習し、重みと学習曲線の図を書き出す。
+    """コマンドラインの引数で学習し、重みを書き出す(--plot を指定したときは学習曲線の図も)。
 
     戻り値:
         int: 終了コード。成功なら 0、データが読めない・出力が書けないときは 2。
@@ -147,19 +148,20 @@ def main(argv=None):
 
     try:
         save_weights(mlp.get_weights(), args.out)
-        title = (
-            f"[{NUM_PIXELS}, {HIDDEN}, {NUM_CLASSES}] relu/identity, softmax cross-entropy  "
-            f"seed={args.seed}  lr={args.learning_rate}  epochs={args.epochs}  "
-            f"test accuracy={correct / len(y_test):.4f}"
-        )
-        plot_learning_curve(
-            history["loss"], history["train_acc"], history["test_acc"], args.plot, title
-        )
+        print(f"Saved weights: {args.out}")
+        if args.plot is not None:
+            title = (
+                f"[{NUM_PIXELS}, {HIDDEN}, {NUM_CLASSES}] relu/identity, softmax cross-entropy  "
+                f"seed={args.seed}  lr={args.learning_rate}  epochs={args.epochs}  "
+                f"test accuracy={correct / len(y_test):.4f}"
+            )
+            plot_learning_curve(
+                history["loss"], history["train_acc"], history["test_acc"], args.plot, title
+            )
+            print(f"Saved plot: {args.plot}")
     except OSError as e:
         print(f"error: cannot write output: {e}", file=sys.stderr)
         return 2
-    print(f"Saved weights: {args.out}")
-    print(f"Saved plot: {args.plot}")
     return 0
 
 
