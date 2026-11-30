@@ -47,4 +47,6 @@ repos:
         language: system
         types: [markdown]
         # *_findings.md と results/ の summary は実験記録なので整形しない。
-        exclude: '^circuit/mlp-analysis/'
+        # 演習の README は句点(。)ごとに改行して書く。flowmark は日本語の句点を文の区切りと
+        # 見なさず、改行を連結してしまうので整形しない。
+        exclude: '^(circuit/mlp-analysis/|step_by_step/exercises/(.*/)?README\.md$)'

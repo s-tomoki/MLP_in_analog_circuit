@@ -15,3 +15,10 @@ venv/
 # ex4: Pico test vectors and their keys (from mlp_test_vectors.zip) are not kept in git
 /step_by_step/exercises/ex4*/tests/data/*.csv
 /step_by_step/exercises/ex4*/tests/data/key/
+# ex5: the MNIST file, retraining outputs, and the Pico test vectors/keys are not kept in git.
+# ex5*/model_weights.npz is the distributed weights (the initial values) and is kept.
+/step_by_step/exercises/ex5*/mnist.npz
+/step_by_step/exercises/ex5*/retrained*.npz
+/step_by_step/exercises/ex5*/*.png
+/step_by_step/exercises/ex5*/tests/data/*.csv
+/step_by_step/exercises/ex5*/tests/data/key/
