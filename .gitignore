@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+.vscode/
+venv/
+*:Zone.Identifier
+
+# LTspice intermediate run dirs: .cir/.log are archived under results/<phase>/netlists/,
+# and .raw (250 MB+) is regenerable by re-running the phase.
+/circuit/mlp-analysis/work/

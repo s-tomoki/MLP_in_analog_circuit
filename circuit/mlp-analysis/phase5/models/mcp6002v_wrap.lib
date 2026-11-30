@@ -1,0 +1,6 @@
+* wrapper: MCP6001 vendor model + external Vos source in series with in+ (unified sign: VOSX>0 -> follower output up)
+.include MCP6001.txt
+.subckt MCP6002V inp inn vp vn out params: VOSX=0
+Vvos inp inp_i {-VOSX}
+X1 inp_i inn vp vn out MCP6001
+.ends MCP6002V

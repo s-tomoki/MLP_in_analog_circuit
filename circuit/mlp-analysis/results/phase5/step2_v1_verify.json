@@ -1,0 +1,51 @@
+{
+ "run": "V1_vos0",
+ "neurons": {
+  "h0": {
+   "post_max_abs_mV": 0.04432368587004021,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.01758692160197528,
+   "relu0_max_mV": 0.04432368587004021,
+   "diode_opout_when_negative_V": [
+    -0.49999409914016724,
+    -0.4999938905239105
+   ]
+  },
+  "h1": {
+   "post_max_abs_mV": 0.04432276182342321,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.010181944166687273,
+   "relu0_max_mV": 0.04432276182342321,
+   "diode_opout_when_negative_V": [
+    -0.49999409914016724,
+    -0.49999409914016724
+   ]
+  },
+  "o0": {
+   "post_max_abs_mV": 0.07049180252155507,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.07092172430506194,
+   "relu0_max_mV": 0.04432179412106052,
+   "diode_opout_when_negative_V": [
+    -0.49999409914016724,
+    -0.4999940097332001
+   ]
+  },
+  "o1": {
+   "post_max_abs_mV": 0.04432179412106052,
+   "pre_max_abs_mV(excl. within 20 mV of V-)": 0.040914631966704196,
+   "relu0_max_mV": 0.04432179412106052,
+   "diode_opout_when_negative_V": [
+    -0.49999409914016724,
+    -0.4999927878379822
+   ]
+  }
+ },
+ "unstable_patterns": {
+  "ltspice": 17,
+  "python": 17
+ },
+ "mismatch_excl_unstable": 0,
+ "d_max_abs_diff_mV": 0.11481359664261559,
+ "post_worst_mV": 0.07049180252155507,
+ "i_vminus_max_mA": 2.3659667931497097,
+ "pass": true,
+ "wall": "total_wall_seconds,21"
+}

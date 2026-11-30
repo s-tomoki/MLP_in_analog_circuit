@@ -1,0 +1,14 @@
+{
+  "repo_root": "../..",
+  "asc_dir": "/mnt/c/Users/sugiu/OneDrive - 三重大学/教務/2026_情報工学実験/LTSPICE/MNIST",
+  "sym_dir": "/mnt/c/Users/sugiu/OneDrive - 三重大学/教務/2026_情報工学実験/LTSPICE/XOR",
+  "asc_main": "mnist_pooled_bin_01_autotest.asc",
+  "model_dir": "model/mlp_in_keras/model_analysis_pooled_bin_01",
+  "resistor_csv": "model/mlp_in_keras/resistor_values_mnist_pooled_bin_01_layer{layer}.csv",
+  "preprocess_dir": "model/mlp_in_keras",
+  "mnist_npz": "model/step_by_step/mnist/data/mnist.npz",
+  "pwl_dir": "model/mlp_in_keras/pwl_outputs",
+  "output_dir": "results/phase1",
+  "work_dir": "work",
+  "ltspice_exe": "/mnt/c/Users/sugiu/AppData/Local/Programs/ADI/LTspice/LTspice.exe"
+}

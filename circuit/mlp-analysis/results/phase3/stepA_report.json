@@ -1,0 +1,367 @@
+{
+ "conditions": {
+  "X0": {
+   "opened_paths": [],
+   "n_opened_paths": 0,
+   "metrics": {
+    "changes": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "label_acc": 0.9605548037889039,
+    "ties": 13,
+    "p1": 0.1525389209050618,
+    "p5": 0.5654521486970709,
+    "lt03": 0.029228687415426252,
+    "comp_max": 3.891746365340485,
+    "max_dmargin_mV": 2.6645352591003757e-12
+   },
+   "mismatch_vs_spec": [],
+   "bom": {
+    "n_mounted": 82,
+    "n_weight_resistors": 74,
+    "n_opened_parts": 0,
+    "max_mounted_ohm": 5600000.0,
+    "max_mounted_ref": "R81"
+   }
+  },
+  "X1": {
+   "opened_paths": [
+    "R81",
+    "R107+R132"
+   ],
+   "n_opened_paths": 2,
+   "metrics": {
+    "changes": [
+     10,
+     2,
+     7,
+     1
+    ],
+    "label_acc": 0.9607577807848444,
+    "ties": 19,
+    "p1": 0.14259127843301578,
+    "p5": 0.5657748824640109,
+    "lt03": 0.029296346414073072,
+    "comp_max": 3.896838104129597,
+    "max_dmargin_mV": 25.789228281618005
+   },
+   "mismatch_vs_spec": [],
+   "bom": {
+    "n_mounted": 79,
+    "n_weight_resistors": 71,
+    "n_opened_parts": 3,
+    "max_mounted_ohm": 680000.0,
+    "max_mounted_ref": "R75"
+   }
+  },
+  "X2": {
+   "opened_paths": [
+    "R75",
+    "R81",
+    "R84",
+    "R107+R132"
+   ],
+   "n_opened_paths": 4,
+   "metrics": {
+    "changes": [
+     16,
+     4,
+     7,
+     5
+    ],
+    "label_acc": 0.9607577807848444,
+    "ties": 15,
+    "p1": 0.1436301213387611,
+    "p5": 0.5549727668854632,
+    "lt03": 0.030446549391069014,
+    "comp_max": 3.8535067193863775,
+    "max_dmargin_mV": 77.04708191360571
+   },
+   "mismatch_vs_spec": [],
+   "bom": {
+    "n_mounted": 77,
+    "n_weight_resistors": 69,
+    "n_opened_parts": 5,
+    "max_mounted_ohm": 470000.0,
+    "max_mounted_ref": "R123"
+   }
+  },
+  "X3": {
+   "opened_paths": [
+    "R74",
+    "R75",
+    "R76+R123",
+    "R77+R124",
+    "R78+R125",
+    "R81",
+    "R82",
+    "R84",
+    "R90",
+    "R107+R132"
+   ],
+   "n_opened_paths": 10,
+   "metrics": {
+    "changes": [
+     48,
+     37,
+     6,
+     5
+    ],
+    "label_acc": 0.9627198917456021,
+    "ties": 14,
+    "p1": 0.10602666269310729,
+    "p5": 0.5673472129360051,
+    "lt03": 0.03146143437077131,
+    "comp_max": 3.8947302740441967,
+    "max_dmargin_mV": 494.47007737811043
+   },
+   "mismatch_vs_spec": [],
+   "bom": {
+    "n_mounted": 68,
+    "n_weight_resistors": 60,
+    "n_opened_parts": 14,
+    "max_mounted_ohm": 200000.0,
+    "max_mounted_ref": "R63"
+   }
+  }
+ },
+ "X0_equals_case4": {
+  "bitwise": {
+   "pred": true,
+   "h0_pre": false,
+   "h0_post": false,
+   "h0_vp": false,
+   "h1_pre": false,
+   "h1_post": false,
+   "h1_vp": false,
+   "o0_pre": false,
+   "o0_post": false,
+   "o0_vp": false,
+   "o1_pre": false,
+   "o1_post": false,
+   "o1_vp": false
+  },
+  "max_abs_diff_V": 2.6645352591003757e-15
+ },
+ "layer_error_vs_X0": [
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "h0",
+   "stage": "pre",
+   "mean_V": -0.0006109275824337031,
+   "std_V": 0.004388343360459416,
+   "max_abs_V": 0.010120485534420465
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "h0",
+   "stage": "post",
+   "mean_V": -3.527289226517362e-05,
+   "std_V": 0.0036941759151878474,
+   "max_abs_V": 0.010120485534420354
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "h1",
+   "stage": "pre",
+   "mean_V": 0.0009824177745317141,
+   "std_V": 0.001081306827960198,
+   "max_abs_V": 0.005290723059874325
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "h1",
+   "stage": "post",
+   "mean_V": 0.000905120736254787,
+   "std_V": 0.001120291975794921,
+   "max_abs_V": 0.005290723059874325
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "o0",
+   "stage": "pre",
+   "mean_V": 0.0013481837606446607,
+   "std_V": 0.002252887429996466,
+   "max_abs_V": 0.01630129857304985
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "o0",
+   "stage": "post",
+   "mean_V": 0.0012123362151339914,
+   "std_V": 0.0017936038103950353,
+   "max_abs_V": 0.01630129857304985
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "o1",
+   "stage": "pre",
+   "mean_V": -0.00034512178563371785,
+   "std_V": 0.003527457041962387,
+   "max_abs_V": 0.010149810170879348
+  },
+  {
+   "cond": "X1",
+   "ref": "X0",
+   "neuron": "o1",
+   "stage": "post",
+   "mean_V": -2.5565942515858125e-05,
+   "std_V": 0.0034309972593796314,
+   "max_abs_V": 0.010013052926216404
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "h0",
+   "stage": "pre",
+   "mean_V": -0.006104400426341132,
+   "std_V": 0.012227870667595765,
+   "max_abs_V": 0.04606198173035558
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "h0",
+   "stage": "post",
+   "mean_V": -0.0063355097490825785,
+   "std_V": 0.009770261210577506,
+   "max_abs_V": 0.04606198173035517
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "h1",
+   "stage": "pre",
+   "mean_V": -0.005483923794388888,
+   "std_V": 0.011445847050550597,
+   "max_abs_V": 0.04603188297561417
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "h1",
+   "stage": "post",
+   "mean_V": -0.005308872685942576,
+   "std_V": 0.010697612168161695,
+   "max_abs_V": 0.04603188297561417
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "o0",
+   "stage": "pre",
+   "mean_V": -0.006869185379793378,
+   "std_V": 0.015086133037864612,
+   "max_abs_V": 0.08235386646083831
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "o0",
+   "stage": "post",
+   "mean_V": -0.006763041397801733,
+   "std_V": 0.014505258953967854,
+   "max_abs_V": 0.07704708191360543
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "o1",
+   "stage": "pre",
+   "mean_V": -0.004077698305688565,
+   "std_V": 0.011508074683708463,
+   "max_abs_V": 0.04911198434061764
+  },
+  {
+   "cond": "X2",
+   "ref": "X0",
+   "neuron": "o1",
+   "stage": "post",
+   "mean_V": -0.00575865910825439,
+   "std_V": 0.009183112925396997,
+   "max_abs_V": 0.04911198434061764
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "h0",
+   "stage": "pre",
+   "mean_V": -0.04175143399360052,
+   "std_V": 0.0803843038428505,
+   "max_abs_V": 0.4048851474959385
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "h0",
+   "stage": "post",
+   "mean_V": -0.02939534095048684,
+   "std_V": 0.06859968209035044,
+   "max_abs_V": 0.3647742638564453
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "h1",
+   "stage": "pre",
+   "mean_V": 0.002166684115513137,
+   "std_V": 0.011486326049219397,
+   "max_abs_V": 0.05162993110419972
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "h1",
+   "stage": "post",
+   "mean_V": 0.0017090532179945663,
+   "std_V": 0.010655182807675778,
+   "max_abs_V": 0.05162993110419972
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "o0",
+   "stage": "pre",
+   "mean_V": 0.005510463391179298,
+   "std_V": 0.03282989907978619,
+   "max_abs_V": 0.5547201754138739
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "o0",
+   "stage": "post",
+   "mean_V": 0.003175586279732558,
+   "std_V": 0.019667783992374482,
+   "max_abs_V": 0.40670187916274014
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "o1",
+   "stage": "pre",
+   "mean_V": -0.028125688638697112,
+   "std_V": 0.06430839293713334,
+   "max_abs_V": 0.37440347627279147
+  },
+  {
+   "cond": "X3",
+   "ref": "X0",
+   "neuron": "o1",
+   "stage": "post",
+   "mean_V": -0.026982171914192048,
+   "std_V": 0.06384776065237753,
+   "max_abs_V": 0.37440347627279147
+  }
+ ]
+}

@@ -1,0 +1,355 @@
+{
+ "X0": {
+  "neurons": {
+   "h0": {
+    "post_max_abs_mV": 0.0392954025301151,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.018297316607629455
+   },
+   "h1": {
+    "post_max_abs_mV": 0.03929465310648084,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.009714750869138644
+   },
+   "o0": {
+    "post_max_abs_mV": 0.06230849851235343,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.06267823357447577
+   },
+   "o1": {
+    "post_max_abs_mV": 0.039293980080401525,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.03618723731801943
+   }
+  },
+  "python_ties_patterns": 13,
+  "python_ties_samples": 13,
+  "mismatch_patterns_excl_ties": 0,
+  "class_at_ties_V": [
+   1.65
+  ],
+  "margin_max_abs_diff_mV": 0.10160247131679734,
+  "post_worst_mV": 0.06230849851235343,
+  "pixel_current_max_uA": {
+   "V_IN_10": 51.45,
+   "V_IN_11": 75.15,
+   "V_IN_12": 75.15,
+   "V_IN_13": 8.35,
+   "V_IN_16": 24.69,
+   "V_IN_17": 99.52,
+   "V_IN_18": 26.15,
+   "V_IN_19": 20.46,
+   "V_IN_20": 89.67,
+   "V_IN_23": 64.86,
+   "V_IN_24": 132.84,
+   "V_IN_25": 161.07,
+   "V_IN_26": 77.32,
+   "V_IN_27": 89.67,
+   "V_IN_30": 89.67,
+   "V_IN_31": 68.78,
+   "V_IN_32": 107.85,
+   "V_IN_33": 89.67,
+   "V_IN_34": 58.06,
+   "V_IN_37": 19.42,
+   "V_IN_38": 38.48,
+   "V_IN_39": 37.05,
+   "V_IN_40": 22.56,
+   "V_IN_41": 1.15
+  },
+  "pixel_current_max_uA_overall": 161.07,
+  "allhigh_total_uA": 642.36,
+  "allhigh_per_pixel_uA": {
+   "V_IN_24": 55.5,
+   "V_IN_41": 0.37,
+   "V_IN_31": 27.48,
+   "V_IN_12": 29.63,
+   "V_IN_19": 8.36,
+   "V_IN_38": 12.58,
+   "V_IN_26": 32.92,
+   "V_IN_33": 36.83,
+   "V_IN_16": 10.6,
+   "V_IN_23": 26.74,
+   "V_IN_40": 7.92,
+   "V_IN_11": 29.63,
+   "V_IN_18": 10.43,
+   "V_IN_30": 36.83,
+   "V_IN_37": 7.88,
+   "V_IN_25": 78.42,
+   "V_IN_32": 52.48,
+   "V_IN_13": 4.13,
+   "V_IN_20": 36.83,
+   "V_IN_39": 14.35,
+   "V_IN_10": 21.79,
+   "V_IN_27": 36.83,
+   "V_IN_34": 23.65,
+   "V_IN_17": 40.22
+  },
+  "opened": [],
+  "pass": true,
+  "wall": "total_wall_seconds,386.125555477"
+ },
+ "X1": {
+  "neurons": {
+   "h0": {
+    "post_max_abs_mV": 0.0392954025301151,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.01949740552564805
+   },
+   "h1": {
+    "post_max_abs_mV": 0.03929465310648084,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.009710869654511178
+   },
+   "o0": {
+    "post_max_abs_mV": 0.06229627050835518,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.06266553990919022
+   },
+   "o1": {
+    "post_max_abs_mV": 0.03929398735635914,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.036179144052100876
+   }
+  },
+  "python_ties_patterns": 16,
+  "python_ties_samples": 19,
+  "mismatch_patterns_excl_ties": 0,
+  "class_at_ties_V": [
+   1.649,
+   1.65
+  ],
+  "margin_max_abs_diff_mV": 0.10159024331279909,
+  "post_worst_mV": 0.06229627050835518,
+  "pixel_current_max_uA": {
+   "V_IN_10": 51.45,
+   "V_IN_11": 75.15,
+   "V_IN_12": 75.15,
+   "V_IN_13": 8.35,
+   "V_IN_16": 24.7,
+   "V_IN_17": 99.51,
+   "V_IN_18": 26.14,
+   "V_IN_19": 20.46,
+   "V_IN_20": 89.66,
+   "V_IN_23": 64.85,
+   "V_IN_24": 132.83,
+   "V_IN_25": 161.05,
+   "V_IN_26": 77.31,
+   "V_IN_27": 89.66,
+   "V_IN_30": 89.66,
+   "V_IN_31": 68.77,
+   "V_IN_32": 107.84,
+   "V_IN_33": 89.66,
+   "V_IN_34": 58.06,
+   "V_IN_37": 19.42,
+   "V_IN_38": 37.93,
+   "V_IN_39": 37.05,
+   "V_IN_40": 22.56
+  },
+  "pixel_current_max_uA_overall": 161.05,
+  "allhigh_total_uA": 642.02,
+  "allhigh_per_pixel_uA": {
+   "V_IN_24": 55.52,
+   "V_IN_31": 27.49,
+   "V_IN_12": 29.65,
+   "V_IN_19": 8.37,
+   "V_IN_38": 12.21,
+   "V_IN_26": 32.93,
+   "V_IN_33": 36.84,
+   "V_IN_16": 10.6,
+   "V_IN_23": 26.75,
+   "V_IN_40": 7.93,
+   "V_IN_11": 29.65,
+   "V_IN_18": 10.44,
+   "V_IN_30": 36.84,
+   "V_IN_37": 7.89,
+   "V_IN_25": 78.51,
+   "V_IN_32": 52.54,
+   "V_IN_13": 4.14,
+   "V_IN_20": 36.84,
+   "V_IN_39": 14.36,
+   "V_IN_10": 21.8,
+   "V_IN_27": 36.84,
+   "V_IN_34": 23.66,
+   "V_IN_17": 40.24
+  },
+  "opened": [
+   "R81",
+   "R107+R132"
+  ],
+  "pass": true,
+  "wall": "total_wall_seconds,386.765847667"
+ },
+ "X2": {
+  "neurons": {
+   "h0": {
+    "post_max_abs_mV": 0.039295391616178676,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.018454930515221513
+   },
+   "h1": {
+    "post_max_abs_mV": 0.03929464946850203,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.009799044255520695
+   },
+   "o0": {
+    "post_max_abs_mV": 0.06237422033822382,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.06275262834182227
+   },
+   "o1": {
+    "post_max_abs_mV": 0.03929400190827437,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.03622821677123911
+   }
+  },
+  "python_ties_patterns": 12,
+  "python_ties_samples": 15,
+  "mismatch_patterns_excl_ties": 0,
+  "class_at_ties_V": [
+   1.65
+  ],
+  "margin_max_abs_diff_mV": 0.10166819314266773,
+  "post_worst_mV": 0.06237422033822382,
+  "pixel_current_max_uA": {
+   "V_IN_10": 51.45,
+   "V_IN_11": 75.15,
+   "V_IN_12": 75.15,
+   "V_IN_13": 3.82,
+   "V_IN_16": 24.7,
+   "V_IN_17": 99.51,
+   "V_IN_18": 26.14,
+   "V_IN_19": 20.46,
+   "V_IN_20": 89.66,
+   "V_IN_23": 64.85,
+   "V_IN_24": 132.83,
+   "V_IN_25": 161.05,
+   "V_IN_26": 77.31,
+   "V_IN_27": 89.66,
+   "V_IN_30": 89.66,
+   "V_IN_31": 68.77,
+   "V_IN_32": 107.84,
+   "V_IN_33": 89.66,
+   "V_IN_34": 58.06,
+   "V_IN_37": 19.42,
+   "V_IN_38": 37.93,
+   "V_IN_39": 37.05,
+   "V_IN_40": 18.02
+  },
+  "pixel_current_max_uA_overall": 161.05,
+  "allhigh_total_uA": 639.78,
+  "allhigh_per_pixel_uA": {
+   "V_IN_24": 55.7,
+   "V_IN_31": 27.57,
+   "V_IN_12": 29.73,
+   "V_IN_19": 8.37,
+   "V_IN_38": 12.21,
+   "V_IN_26": 33.05,
+   "V_IN_33": 36.96,
+   "V_IN_16": 10.64,
+   "V_IN_23": 26.84,
+   "V_IN_40": 5.68,
+   "V_IN_11": 29.73,
+   "V_IN_18": 10.44,
+   "V_IN_30": 36.96,
+   "V_IN_37": 7.91,
+   "V_IN_25": 78.51,
+   "V_IN_32": 52.54,
+   "V_IN_13": 2.7,
+   "V_IN_20": 36.96,
+   "V_IN_39": 14.36,
+   "V_IN_10": 21.88,
+   "V_IN_27": 36.96,
+   "V_IN_34": 23.74,
+   "V_IN_17": 40.35
+  },
+  "opened": [
+   "R75",
+   "R81",
+   "R84",
+   "R107+R132"
+  ],
+  "pass": true,
+  "wall": "total_wall_seconds,373.539345323"
+ },
+ "X3": {
+  "neurons": {
+   "h0": {
+    "post_max_abs_mV": 0.0392954025301151,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.019636326869298948
+   },
+   "h1": {
+    "post_max_abs_mV": 0.03929460217477754,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.009702342175232914
+   },
+   "o0": {
+    "post_max_abs_mV": 0.062280960317684375,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.06265022971851941
+   },
+   "o1": {
+    "post_max_abs_mV": 0.039294005546253175,
+    "pre_max_abs_mV(excl. within 20 mV of V-)": 0.03617228399574457
+   }
+  },
+  "python_ties_patterns": 12,
+  "python_ties_samples": 14,
+  "mismatch_patterns_excl_ties": 0,
+  "class_at_ties_V": [
+   1.649,
+   1.65
+  ],
+  "margin_max_abs_diff_mV": 0.10157493312212829,
+  "post_worst_mV": 0.062280960317684375,
+  "pixel_current_max_uA": {
+   "V_IN_10": 51.34,
+   "V_IN_11": 75.01,
+   "V_IN_12": 75.01,
+   "V_IN_16": 15.37,
+   "V_IN_17": 99.31,
+   "V_IN_18": 20.6,
+   "V_IN_19": 15.53,
+   "V_IN_20": 89.47,
+   "V_IN_23": 64.72,
+   "V_IN_24": 132.53,
+   "V_IN_25": 160.34,
+   "V_IN_26": 77.14,
+   "V_IN_27": 89.47,
+   "V_IN_30": 89.47,
+   "V_IN_31": 68.64,
+   "V_IN_32": 107.45,
+   "V_IN_33": 89.47,
+   "V_IN_34": 57.94,
+   "V_IN_37": 10.24,
+   "V_IN_38": 37.9,
+   "V_IN_39": 30.57,
+   "V_IN_40": 18.01
+  },
+  "pixel_current_max_uA_overall": 160.34,
+  "allhigh_total_uA": 626.48,
+  "allhigh_per_pixel_uA": {
+   "V_IN_25": 80.94,
+   "V_IN_32": 54.21,
+   "V_IN_12": 30.03,
+   "V_IN_20": 37.34,
+   "V_IN_39": 9.85,
+   "V_IN_34": 23.98,
+   "V_IN_17": 40.76,
+   "V_IN_27": 37.34,
+   "V_IN_24": 56.27,
+   "V_IN_11": 30.03,
+   "V_IN_38": 12.32,
+   "V_IN_31": 27.85,
+   "V_IN_19": 4.93,
+   "V_IN_33": 37.34,
+   "V_IN_16": 7.77,
+   "V_IN_26": 33.39,
+   "V_IN_23": 27.12,
+   "V_IN_10": 22.1,
+   "V_IN_40": 5.73,
+   "V_IN_37": 3.28,
+   "V_IN_18": 6.57,
+   "V_IN_30": 37.34
+  },
+  "opened": [
+   "R74",
+   "R75",
+   "R76+R123",
+   "R77+R124",
+   "R78+R125",
+   "R81",
+   "R82",
+   "R84",
+   "R90",
+   "R107+R132"
+  ],
+  "pass": true,
+  "wall": "total_wall_seconds,376.385863193"
+ }
+}
